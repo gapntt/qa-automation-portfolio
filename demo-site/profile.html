@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureApp - ข้อมูลส่วนตัว</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation">
+    <a href="home.html" class="navbar-brand" data-testid="nav-brand">
+      🔒 SecureApp
+    </a>
+    <div class="navbar-nav">
+      <span id="nav-username" style="color:rgba(255,255,255,0.85); font-size:14px; margin-right:8px;" data-testid="nav-username"></span>
+      <a href="home.html" data-testid="nav-home">หน้าแรก</a>
+      <button class="btn-logout" data-testid="btn-logout">ออกจากระบบ</button>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <!-- Profile Card -->
+    <div class="profile-card" data-testid="profile-card">
+      <div class="profile-header">
+        <div class="avatar" id="profile-avatar" data-testid="profile-avatar">U</div>
+        <div class="profile-header-info">
+          <h2 id="profile-fullname" data-testid="profile-fullname"></h2>
+          <p id="profile-email" data-testid="profile-email"></p>
+        </div>
+      </div>
+
+      <div class="section-title">ข้อมูลบัญชี</div>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>ชื่อผู้ใช้</label>
+          <div class="value" id="profile-username" data-testid="profile-username"></div>
+        </div>
+        <div class="info-item">
+          <label>อีเมล</label>
+          <div class="value" id="profile-email-info" data-testid="profile-email-info"></div>
+        </div>
+        <div class="info-item">
+          <label>เบอร์โทรศัพท์</label>
+          <div class="value" id="profile-phone" data-testid="profile-phone"></div>
+        </div>
+        <div class="info-item">
+          <label>สมาชิกตั้งแต่</label>
+          <div class="value" id="profile-member-since" data-testid="profile-member-since"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Password Card -->
+    <div class="profile-card" data-testid="change-password-card">
+      <div class="section-title">เปลี่ยนรหัสผ่าน</div>
+
+      <div id="change-pw-message" class="alert hidden"></div>
+
+      <form id="change-password-form" novalidate>
+        <div class="form-group">
+          <label for="current-password">รหัสผ่านปัจจุบัน</label>
+          <div class="input-with-toggle">
+            <input
+              type="password"
+              id="current-password"
+              name="currentPassword"
+              placeholder="กรอกรหัสผ่านปัจจุบัน"
+              data-testid="input-current-password"
+            >
+            <button type="button" class="toggle-password" data-target="current-password">👁</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="new-password">รหัสผ่านใหม่</label>
+          <div class="input-with-toggle">
+            <input
+              type="password"
+              id="new-password"
+              name="newPassword"
+              placeholder="อย่างน้อย 8 ตัว, A-Z, a-z, 0-9, อักขระพิเศษ"
+              data-testid="input-new-password"
+            >
+            <button type="button" class="toggle-password" data-target="new-password">👁</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-new-password">ยืนยันรหัสผ่านใหม่</label>
+          <div class="input-with-toggle">
+            <input
+              type="password"
+              id="confirm-new-password"
+              name="confirmNewPassword"
+              placeholder="กรอกรหัสผ่านใหม่อีกครั้ง"
+              data-testid="input-confirm-new-password"
+            >
+            <button type="button" class="toggle-password" data-target="confirm-new-password">👁</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" data-testid="btn-change-password">
+            เปลี่ยนรหัสผ่าน
+          </button>
+          <button type="reset" class="btn btn-outline" data-testid="btn-cancel-password">
+            ยกเลิก
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Patch: also populate profile-email-info from profile-email
+    function initProfilePageExtended() {
+      initProfilePage();
+      const emailEl = document.getElementById('profile-email');
+      const emailInfoEl = document.getElementById('profile-email-info');
+      if (emailEl && emailInfoEl) {
+        emailInfoEl.textContent = emailEl.textContent;
+      }
+    }
+    initProfilePageExtended();
+  </script>
+</body>
+</html>

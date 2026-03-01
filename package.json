@@ -1,0 +1,20 @@
+{
+  "name": "secureapp-qa",
+  "version": "1.0.0",
+  "description": "QA Automation Tests for SecureApp - High Security Registration System",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:registration": "playwright test tests/registration.spec.js",
+    "test:login": "playwright test tests/login.spec.js",
+    "test:home": "playwright test tests/home.spec.js",
+    "test:profile": "playwright test tests/profile.spec.js",
+    "test:security": "playwright test tests/security.spec.js",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.41.0"
+  }
+}

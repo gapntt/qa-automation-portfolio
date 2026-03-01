@@ -1,0 +1,14 @@
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.env
+*.lock
+playwright-report/
+test-results/
+output/
+data/bookings.json
+data/export_*.xlsx
+*.tmp
+.DS_Store
+clinic-booking/data/bookings.json

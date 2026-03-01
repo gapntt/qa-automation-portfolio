@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureApp - สมัครสมาชิก</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" style="padding: 32px 16px;">
+    <div class="card" style="max-width: 520px;">
+      <div class="logo">
+        <span class="shield">🔒</span>
+        <h1>SecureApp</h1>
+      </div>
+      <h2>สมัครสมาชิก</h2>
+
+      <div id="register-message" class="alert hidden"></div>
+
+      <form id="register-form" novalidate>
+
+        <!-- Username -->
+        <div class="form-group">
+          <label for="reg-username">ชื่อผู้ใช้ <span style="color:red">*</span></label>
+          <input
+            type="text"
+            id="reg-username"
+            name="username"
+            placeholder="3-20 ตัวอักษร (a-z, 0-9, _, -)"
+            autocomplete="username"
+            data-testid="input-username"
+          >
+          <span class="error-msg" id="reg-username-error"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="reg-email">อีเมล <span style="color:red">*</span></label>
+          <input
+            type="email"
+            id="reg-email"
+            name="email"
+            placeholder="example@email.com"
+            autocomplete="email"
+            data-testid="input-email"
+          >
+          <span class="error-msg" id="reg-email-error"></span>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="reg-fullname">ชื่อ-นามสกุล <span style="color:red">*</span></label>
+          <input
+            type="text"
+            id="reg-fullname"
+            name="fullName"
+            placeholder="กรอกชื่อ-นามสกุลจริง"
+            autocomplete="name"
+            data-testid="input-fullname"
+          >
+          <span class="error-msg" id="reg-fullname-error"></span>
+        </div>
+
+        <!-- Phone (optional) -->
+        <div class="form-group">
+          <label for="reg-phone">เบอร์โทรศัพท์ <span style="color:var(--text-muted); font-weight:400">(ไม่บังคับ)</span></label>
+          <input
+            type="tel"
+            id="reg-phone"
+            name="phone"
+            placeholder="0812345678"
+            autocomplete="tel"
+            data-testid="input-phone"
+          >
+          <span class="error-msg" id="reg-phone-error"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="reg-password">รหัสผ่าน <span style="color:red">*</span></label>
+          <div class="input-with-toggle">
+            <input
+              type="password"
+              id="reg-password"
+              name="password"
+              placeholder="อย่างน้อย 8 ตัว, A-Z, a-z, 0-9, อักขระพิเศษ"
+              autocomplete="new-password"
+              data-testid="input-password"
+            >
+            <button type="button" class="toggle-password" data-target="reg-password" data-testid="toggle-password">👁</button>
+          </div>
+          <div class="strength-bar-wrap">
+            <div class="strength-bar" id="strength-bar"></div>
+          </div>
+          <span class="strength-label" id="strength-label"></span>
+          <span class="error-msg" id="reg-password-error"></span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="reg-confirm-password">ยืนยันรหัสผ่าน <span style="color:red">*</span></label>
+          <div class="input-with-toggle">
+            <input
+              type="password"
+              id="reg-confirm-password"
+              name="confirmPassword"
+              placeholder="กรอกรหัสผ่านอีกครั้ง"
+              autocomplete="new-password"
+              data-testid="input-confirm-password"
+            >
+            <button type="button" class="toggle-password" data-target="reg-confirm-password" data-testid="toggle-confirm-password">👁</button>
+          </div>
+          <span class="error-msg" id="reg-confirm-error"></span>
+        </div>
+
+        <!-- CAPTCHA -->
+        <div class="form-group">
+          <label>ยืนยันตัวตน (CAPTCHA) <span style="color:red">*</span></label>
+          <div class="captcha-box">
+            <span class="captcha-question" id="captcha-question"></span>
+            <button type="button" class="captcha-refresh" id="captcha-refresh" title="รีเฟรช CAPTCHA" data-testid="btn-captcha-refresh">🔄</button>
+          </div>
+          <!-- BUG-002: CAPTCHA answer stored in hidden DOM element -->
+          <input type="hidden" id="captcha-answer" name="captcha-answer">
+          <input
+            type="number"
+            id="captcha-input"
+            class="captcha-input"
+            placeholder="= ?"
+            data-testid="input-captcha"
+          >
+          <span class="error-msg" id="captcha-error"></span>
+        </div>
+
+        <!-- Terms -->
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" id="reg-terms" name="terms" data-testid="checkbox-terms">
+            ฉันยอมรับ<a href="#" style="margin: 0 4px;">ข้อกำหนดและเงื่อนไข</a>และ<a href="#" style="margin-left:4px;">นโยบายความเป็นส่วนตัว</a>
+          </label>
+          <span class="error-msg" id="reg-terms-error"></span>
+        </div>
+
+        <button type="submit" id="register-btn" class="btn btn-primary" data-testid="btn-register">
+          สมัครสมาชิก
+        </button>
+      </form>
+
+      <div class="divider">หรือ</div>
+
+      <p class="register-link">
+        มีบัญชีอยู่แล้ว? <a href="index.html" data-testid="link-login">เข้าสู่ระบบ</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>initRegisterPage();</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>จองคิว — {{ clinic_name }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .hero { background: linear-gradient(135deg, #1a6b5a, #2ecc71); color: white; padding: 2rem 0; }
+    .card { border: none; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+    .slot-btn { border-radius: 10px; min-width: 90px; transition: all .2s; }
+    .slot-btn.selected { background: #1a6b5a !important; border-color: #1a6b5a !important; color: white !important; }
+    .slot-btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .form-control:focus, .form-select:focus { border-color: #1a6b5a; box-shadow: 0 0 0 .2rem rgba(26,107,90,.2); }
+    .btn-book { background: #1a6b5a; border: none; font-size: 1.1rem; border-radius: 12px; }
+    .btn-book:hover { background: #145a4a; }
+    .nav-link-check { font-size: .9rem; }
+  </style>
+</head>
+<body>
+
+<div class="hero text-center">
+  <h1 class="fw-bold"><i class="bi bi-hospital"></i> {{ clinic_name }}</h1>
+  <p class="mb-0 opacity-75">ระบบจองคิวออนไลน์ — เปิดบริการ จันทร์–ศุกร์ 09:00–17:00 น.</p>
+</div>
+
+<div class="container py-4" style="max-width:640px">
+
+  <!-- Nav -->
+  <div class="text-center mb-3">
+    <a href="/status" class="nav-link-check text-muted">
+      <i class="bi bi-search"></i> ตรวจสอบสถานะการจอง
+    </a>
+  </div>
+
+  {% if errors %}
+  <div class="alert alert-danger rounded-3">
+    <ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <div class="card p-4">
+    <h5 class="fw-bold mb-4"><i class="bi bi-calendar-plus text-success"></i> กรอกข้อมูลจองคิว</h5>
+
+    <form method="POST" action="/book" id="bookForm">
+
+      <!-- ชื่อ -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">ชื่อ-นามสกุล <span class="text-danger">*</span></label>
+        <input type="text" name="name" class="form-control" placeholder="เช่น นายสมชาย ใจดี"
+               value="{{ form.name if form else '' }}" required>
+      </div>
+
+      <!-- เบอร์โทร -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">เบอร์โทรศัพท์ <span class="text-danger">*</span></label>
+        <input type="tel" name="phone" class="form-control" placeholder="0XX-XXX-XXXX"
+               value="{{ form.phone if form else '' }}" required>
+      </div>
+
+      <!-- อาการ -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">อาการ / เหตุผลที่พบแพทย์</label>
+        <textarea name="reason" class="form-control" rows="2"
+                  placeholder="เช่น ไข้ ไอ มีน้ำมูก, ตรวจสุขภาพทั่วไป">{{ form.reason if form else '' }}</textarea>
+      </div>
+
+      <!-- วันที่ -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">วันที่นัด <span class="text-danger">*</span></label>
+        <select name="date" id="dateSelect" class="form-select" required>
+          <option value="">— เลือกวันที่ —</option>
+          {% for d in open_dates %}
+          <option value="{{ d }}">{{ d }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- เวลา -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">เวลานัด <span class="text-danger">*</span></label>
+        <div id="slotArea" class="p-3 bg-light rounded-3 text-center text-muted">
+          กรุณาเลือกวันที่ก่อน
+        </div>
+        <input type="hidden" name="time" id="timeInput" required>
+      </div>
+
+      <button type="submit" class="btn btn-book btn-success w-100 py-2 text-white fw-bold">
+        <i class="bi bi-check-circle"></i> ยืนยันการจอง
+      </button>
+    </form>
+  </div>
+
+  <p class="text-center text-muted mt-3" style="font-size:.85rem">
+    <i class="bi bi-info-circle"></i> สอบถามเพิ่มเติม โทร 02-000-0000
+  </p>
+</div>
+
+<script>
+document.getElementById('dateSelect').addEventListener('change', async function () {
+  const date = this.value;
+  const area = document.getElementById('slotArea');
+  const input = document.getElementById('timeInput');
+
+  if (!date) { area.innerHTML = 'กรุณาเลือกวันที่ก่อน'; input.value = ''; return; }
+
+  area.innerHTML = '<div class="spinner-border spinner-border-sm text-success"></div> กำลังโหลด...';
+
+  const res  = await fetch(`/api/slots?date=${date}`);
+  const data = await res.json();
+
+  if (data.available.length === 0) {
+    area.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle"></i> วันนี้คิวเต็มแล้ว</span>';
+    return;
+  }
+
+  const allSlots = {{ time_slots | tojson }};
+  area.innerHTML = '';
+  input.value = '';
+
+  const morning   = document.createElement('div');
+  const afternoon = document.createElement('div');
+  morning.innerHTML   = '<small class="text-muted d-block mb-1">🌅 ช่วงเช้า</small>';
+  afternoon.innerHTML = '<small class="text-muted d-block mt-2 mb-1">☀️ ช่วงบ่าย</small>';
+
+  allSlots.forEach(t => {
+    const btn     = document.createElement('button');
+    btn.type      = 'button';
+    btn.className = 'btn btn-sm btn-outline-success slot-btn me-1 mb-1';
+    btn.textContent = t;
+
+    if (data.booked.includes(t)) {
+      btn.disabled  = true;
+      btn.className = 'btn btn-sm btn-outline-secondary slot-btn me-1 mb-1';
+      btn.title     = 'จองแล้ว';
+    } else {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        input.value = t;
+      });
+    }
+
+    if (parseInt(t) < 12) morning.appendChild(btn);
+    else afternoon.appendChild(btn);
+  });
+
+  area.appendChild(morning);
+  area.appendChild(afternoon);
+});
+</script>
+</body>
+</html>

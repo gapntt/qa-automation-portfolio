@@ -1,0 +1,391 @@
+TC_ID,Module,Feature,Test_Scenario,Test_Title,Preconditions,Test_Steps,Test_Data,Expected_Result,Priority,Test_Type,Automation
+REG-001,Registration,Happy Path,Valid Registration,สมัครสมาชิกสำเร็จด้วยข้อมูลถูกต้องทุก field,"- เปิด register.html
+- ไม่ได้ login อยู่","1. เปิด register.html
+2. กรอก Username: testuser01
+3. กรอก Email: testuser01@example.com
+4. กรอก Full Name: ทดสอบ ผู้ใช้
+5. กรอก Phone: 0812345678
+6. กรอก Password: Test@1234
+7. กรอก Confirm Password: Test@1234
+8. กรอก CAPTCHA ถูกต้อง
+9. ติ๊ก Terms
+10. คลิก สมัครสมาชิก","Username: testuser01
+Email: testuser01@example.com
+Password: Test@1234","- แสดงข้อความ สมัครสำเร็จ
+- Redirect ไปหน้า home.html
+- หน้า home แสดงชื่อ testuser01",P1,Functional,Yes
+REG-002,Registration,Validation,Empty Form Submission,Submit ฟอร์มเปล่าไม่มีข้อมูล,"- เปิด register.html","1. เปิด register.html
+2. คลิกปุ่ม สมัครสมาชิก โดยไม่กรอกข้อมูลใดๆ",ไม่มีข้อมูล,"- ไม่มีการ submit
+- แสดง error message ใต้ทุก required field
+- ไม่ redirect",P1,Functional,Yes
+REG-003,Registration,Validation,Empty Username,Submit โดยไม่กรอก Username,"- เปิด register.html","1. กรอกข้อมูลอื่นครบ ยกเว้น Username
+2. คลิกสมัครสมาชิก",Username: (ว่าง),"- error: กรุณากรอกชื่อผู้ใช้
+- field อื่นไม่มี error",P2,Functional,Yes
+REG-004,Registration,Validation,Empty Email,Submit โดยไม่กรอก Email,"- เปิด register.html","1. กรอกข้อมูลอื่นครบ ยกเว้น Email
+2. คลิกสมัครสมาชิก",Email: (ว่าง),"- error: กรุณากรอกอีเมล",P2,Functional,Yes
+REG-005,Registration,Validation,Empty Password,Submit โดยไม่กรอก Password,"- เปิด register.html","1. กรอกข้อมูลอื่นครบ ยกเว้น Password
+2. คลิกสมัครสมาชิก",Password: (ว่าง),"- error: กรุณากรอกรหัสผ่าน",P2,Functional,Yes
+REG-006,Registration,Validation,Empty Confirm Password,Submit โดยไม่กรอก Confirm Password,"- เปิด register.html","1. กรอก Password: Test@1234
+2. ปล่อย Confirm Password ว่าง
+3. คลิกสมัครสมาชิก",Confirm Password: (ว่าง),"- error: กรุณายืนยันรหัสผ่าน",P2,Functional,Yes
+REG-007,Registration,Validation,Invalid Email - Missing @,กรอกอีเมลไม่มี @,"- เปิด register.html","1. กรอก Email: testexample.com
+2. คลิกสมัครสมาชิก",Email: testexample.com,"- error: รูปแบบอีเมลไม่ถูกต้อง",P2,Functional,Yes
+REG-008,Registration,Validation,Invalid Email - Missing Domain,กรอกอีเมลไม่มี domain,"- เปิด register.html","1. กรอก Email: test@
+2. คลิกสมัครสมาชิก",Email: test@,"- error: รูปแบบอีเมลไม่ถูกต้อง",P2,Functional,Yes
+REG-009,Registration,Validation,Invalid Email - Missing TLD,กรอกอีเมลไม่มี TLD,"- เปิด register.html","1. กรอก Email: test@example
+2. คลิกสมัครสมาชิก",Email: test@example,"- error: รูปแบบอีเมลไม่ถูกต้อง",P2,Functional,Yes
+REG-010,Registration,Validation,Invalid Email - Multiple @,กรอกอีเมลมี @ หลายตัว,"- เปิด register.html","1. กรอก Email: test@@example.com
+2. คลิกสมัครสมาชิก",Email: test@@example.com,"- error: รูปแบบอีเมลไม่ถูกต้อง",P2,Functional,Yes
+REG-011,Registration,Validation,Invalid Email - Spaces,กรอกอีเมลมีช่องว่าง,"- เปิด register.html","1. กรอก Email: test user@example.com
+2. คลิกสมัครสมาชิก",Email: test user@example.com,"- error: รูปแบบอีเมลไม่ถูกต้อง",P2,Functional,Yes
+REG-012,Registration,Validation,Invalid Email - Only @,กรอกอีเมลเป็น @ เฉยๆ,"- เปิด register.html","1. กรอก Email: @
+2. คลิกสมัครสมาชิก",Email: @,"- error: รูปแบบอีเมลไม่ถูกต้อง",P2,Functional,Yes
+REG-013,Registration,Validation,Duplicate Email,สมัครด้วยอีเมลที่มีในระบบแล้ว,"- มี user: taken@example.com ในระบบแล้ว","1. กรอก Email: taken@example.com
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Email: taken@example.com (มีอยู่แล้ว),"- error ที่ email field: อีเมลนี้ถูกใช้งานแล้ว
+- ไม่สมัครสำเร็จ",P1,Functional,Yes
+REG-014,Registration,Validation,Username Too Short,ชื่อผู้ใช้สั้นเกินไป (< 3 ตัว),"- เปิด register.html","1. กรอก Username: ab
+2. คลิกสมัครสมาชิก",Username: ab (2 chars),"- error: ชื่อผู้ใช้ต้องมี 3-20 ตัวอักษร",P2,Functional,Yes
+REG-015,Registration,Validation,Username Too Long,ชื่อผู้ใช้ยาวเกินไป (> 20 ตัว),"- เปิด register.html","1. กรอก Username: abcdefghijklmnopqrstu (21 chars)
+2. คลิกสมัครสมาชิก",Username: abcdefghijklmnopqrstu,"- error: ชื่อผู้ใช้ต้องมี 3-20 ตัวอักษร",P2,Functional,Yes
+REG-016,Registration,Validation,Username Boundary - Min Valid,ชื่อผู้ใช้ 3 ตัวพอดี (boundary),"- เปิด register.html","1. กรอก Username: abc (3 chars)
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Username: abc,"- สมัครสำเร็จ (3 chars ผ่าน)",P2,Functional,Yes
+REG-017,Registration,Validation,Username Boundary - Max Valid,ชื่อผู้ใช้ 20 ตัวพอดี (boundary),"- เปิด register.html","1. กรอก Username: abcdefghijklmnopqrst (20 chars)
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Username: abcdefghijklmnopqrst (20 chars),"- สมัครสำเร็จ (20 chars ผ่าน)",P2,Functional,Yes
+REG-018,Registration,Validation,Username With Spaces,ชื่อผู้ใช้มีช่องว่าง,"- เปิด register.html","1. กรอก Username: test user
+2. คลิกสมัครสมาชิก",Username: test user,"- error: ชื่อผู้ใช้ไม่ถูกต้อง (spaces ไม่อนุญาต)",P2,Functional,Yes
+REG-019,Registration,Validation,Username With Special Chars,ชื่อผู้ใช้มีอักขระพิเศษที่ไม่อนุญาต,"- เปิด register.html","1. กรอก Username: test@user!
+2. คลิกสมัครสมาชิก",Username: test@user!,"- error: ชื่อผู้ใช้ไม่ถูกต้อง",P2,Functional,Yes
+REG-020,Registration,Validation,Duplicate Username,สมัครด้วยชื่อผู้ใช้ที่มีในระบบแล้ว,"- มี user: takenuser ในระบบ","1. กรอก Username: takenuser
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Username: takenuser (มีอยู่แล้ว),"- error: ชื่อผู้ใช้นี้ถูกใช้งานแล้ว",P2,Functional,Yes
+REG-021,Registration,Validation,Password Too Short,รหัสผ่านสั้นเกินไป (< 8 ตัว),"- เปิด register.html","1. กรอก Password: Ab1!
+2. คลิกสมัครสมาชิก",Password: Ab1! (4 chars),"- error: ต้องมีความยาวอย่างน้อย 8 ตัวอักษร",P2,Functional,Yes
+REG-022,Registration,Validation,Password No Uppercase,รหัสผ่านไม่มีตัวพิมพ์ใหญ่,"- เปิด register.html","1. กรอก Password: test@1234 (ไม่มี uppercase)
+2. คลิกสมัครสมาชิก",Password: test@1234,"- error: ต้องมีตัวพิมพ์ใหญ่อย่างน้อย 1 ตัว",P2,Functional,Yes
+REG-023,Registration,Validation,Password No Lowercase,รหัสผ่านไม่มีตัวพิมพ์เล็ก,"- เปิด register.html","1. กรอก Password: TEST@1234
+2. คลิกสมัครสมาชิก",Password: TEST@1234,"- error: ต้องมีตัวพิมพ์เล็กอย่างน้อย 1 ตัว",P2,Functional,Yes
+REG-024,Registration,Validation,Password No Number,รหัสผ่านไม่มีตัวเลข,"- เปิด register.html","1. กรอก Password: TestPass!
+2. คลิกสมัครสมาชิก",Password: TestPass!,"- error: ต้องมีตัวเลขอย่างน้อย 1 ตัว",P2,Functional,Yes
+REG-025,Registration,Validation,Password No Special Char,รหัสผ่านไม่มีอักขระพิเศษ,"- เปิด register.html","1. กรอก Password: TestPass1
+2. คลิกสมัครสมาชิก",Password: TestPass1,"- error: ต้องมีอักขระพิเศษอย่างน้อย 1 ตัว",P2,Functional,Yes
+REG-026,Registration,Validation,Password Boundary - 7 Chars,รหัสผ่าน 7 ตัว (below min),"- เปิด register.html","1. กรอก Password: Test@12
+2. คลิกสมัครสมาชิก",Password: Test@12 (7 chars),"- error: ต้องมีความยาวอย่างน้อย 8 ตัวอักษร",P2,Functional,Yes
+REG-027,Registration,Validation,Password Boundary - 8 Chars,รหัสผ่าน 8 ตัวพอดี (min valid),"- เปิด register.html","1. กรอก Password: Test@123
+2. กรอก Confirm: Test@123
+3. คลิกสมัครสมาชิก",Password: Test@123 (8 chars),"- ผ่าน - ไม่มี error จาก password policy",P2,Functional,Yes
+REG-028,Registration,Validation,Password Mismatch,รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน,"- เปิด register.html","1. กรอก Password: Test@1234
+2. กรอก Confirm: Test@12345
+3. คลิกสมัครสมาชิก","Password: Test@1234
+Confirm: Test@12345","- error ที่ confirm password: รหัสผ่านไม่ตรงกัน",P1,Functional,Yes
+REG-029,Registration,Validation,Very Long Email,กรอกอีเมลยาวมาก (> 254 chars),"- เปิด register.html","1. กรอก Email ที่ยาว 255 ตัวอักษร
+2. คลิกสมัครสมาชิก",Email: aaa...@example.com (255 chars),"- error: รูปแบบอีเมลไม่ถูกต้อง หรือ email ยาวเกินไป",P3,Functional,Yes
+REG-030,Registration,Validation,Very Long Password,รหัสผ่านยาวมาก (> 128 chars),"- เปิด register.html","1. กรอก Password ที่ยาว 200 ตัว (มีทุก char type)
+2. คลิกสมัครสมาชิก",Password: 200 chars,"- ควรรับได้หรือแสดง error ชัดเจน (ไม่ crash)",P3,Functional,Yes
+REG-031,Registration,Validation,Terms Not Accepted,ไม่ติ๊ก Terms & Conditions,"- เปิด register.html","1. กรอกข้อมูลทุก field ถูกต้อง
+2. ไม่ติ๊ก Terms checkbox
+3. คลิกสมัครสมาชิก",Terms checkbox: unchecked,"- error: กรุณายอมรับข้อกำหนดและเงื่อนไข
+- ไม่สมัครสำเร็จ",P1,Functional,Yes
+REG-032,Registration,Validation,CAPTCHA Empty,ไม่กรอก CAPTCHA,"- เปิด register.html","1. กรอกข้อมูลทุก field ถูกต้องยกเว้น CAPTCHA
+2. คลิกสมัครสมาชิก",CAPTCHA: (ว่าง),"- error: กรุณากรอกผลลัพธ์ CAPTCHA",P1,Functional,Yes
+REG-033,Registration,Validation,CAPTCHA Wrong Answer,กรอก CAPTCHA ผิด,"- เปิด register.html","1. กรอกข้อมูลทุก field ถูกต้อง
+2. กรอก CAPTCHA ผิด (ตอบ 999)
+3. คลิกสมัครสมาชิก",CAPTCHA: 999 (ผิด),"- error: CAPTCHA ไม่ถูกต้อง
+- ไม่สมัครสำเร็จ",P1,Functional,Yes
+REG-034,Registration,Validation,CAPTCHA Correct,กรอก CAPTCHA ถูกต้อง,"- เปิด register.html","1. อ่านโจทย์ CAPTCHA
+2. กรอกคำตอบที่ถูกต้อง
+3. กรอกข้อมูลอื่นครบ
+4. คลิกสมัครสมาชิก",CAPTCHA: ถูกต้อง,"- ไม่มี CAPTCHA error
+- สมัครสำเร็จ",P1,Functional,Yes
+REG-035,Registration,Validation,Phone Invalid - Letters,กรอกเบอร์โทรเป็นตัวอักษร,"- เปิด register.html","1. กรอก Phone: abcdefghi
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Phone: abcdefghi,"[BUG-010] ควรแสดง error แต่ระบบอาจยอมรับเพราะ validation ไม่เข้มงวด",P2,Functional,Yes
+REG-036,Registration,Validation,Phone Invalid - Too Short,กรอกเบอร์โทรสั้นเกิน,"- เปิด register.html","1. กรอก Phone: 081
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Phone: 081 (3 digits),"- error: เบอร์โทรศัพท์ไม่ถูกต้อง",P3,Functional,Yes
+REG-037,Registration,Security,XSS in Username,กรอก XSS payload ใน Username field,"- เปิด register.html","1. กรอก Username: <script>alert(1)</script>
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Username: <script>alert(1)</script>,"- error: username ไม่ถูกต้องรูปแบบ (ไม่มี alert popup)
+- ไม่มีการ execute script",P1,Security,Yes
+REG-038,Registration,Security,XSS in Full Name,กรอก XSS payload ใน Full Name,"- เปิด register.html","1. กรอก Full Name: <img src=x onerror=alert(1)>
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Full Name: <img src=x onerror=alert(1)>,"- ไม่มี alert popup
+- แสดง full name เป็น text ล้วน ไม่ interpret HTML",P1,Security,Yes
+REG-039,Registration,Security,SQL Injection in Email,กรอก SQL injection ใน Email,"- เปิด register.html","1. กรอก Email: ' OR '1'='1
+2. คลิกสมัครสมาชิก",Email: ' OR '1'='1,"- error: รูปแบบอีเมลไม่ถูกต้อง (ไม่ bypass)
+- ไม่มีการ register สำเร็จด้วย injection",P1,Security,Yes
+REG-040,Registration,Security,SQL Injection in Password,กรอก SQL injection ใน Password,"- เปิด register.html","1. กรอก Password: ' OR '1'='1'; DROP TABLE users;--
+2. คลิกสมัครสมาชิก",Password: ' OR '1'='1';DROP TABLE users;--,"- ไม่มีการ bypass หรือ error พิเศษ
+- ถือเป็น string ปกติ ไม่ execute query",P1,Security,Yes
+REG-041,Registration,Security,Unicode & Emoji in Fields,กรอก emoji และ unicode ใน fields,"- เปิด register.html","1. กรอก Full Name: 😀 ทดสอบ 🎉
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Full Name: 😀 ทดสอบ 🎉,"- รับ emoji ได้หรือแสดง error ที่ชัดเจน
+- ไม่ crash",P3,Functional,Yes
+REG-042,Registration,Security,HTML Injection in Full Name,กรอก HTML tags ใน Full Name,"- เปิด register.html","1. กรอก Full Name: <b>Bold Name</b>
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Full Name: <b>Bold Name</b>,"- แสดงผลเป็น text literal
+- ไม่ render HTML tags",P1,Security,Yes
+REG-043,Registration,UX,Password Strength Meter - Weak,ตรวจสอบ strength meter สำหรับรหัสผ่านอ่อน,"- เปิด register.html","1. พิมพ์ Password: password (ตัวเล็กล้วน ไม่มีตัวเลข/พิเศษ)
+2. ดู strength bar",Password: password,"- strength bar แสดงสีแดง / ข้อความ อ่อนแอ",P3,Functional,Yes
+REG-044,Registration,UX,Password Strength Meter - Strong,ตรวจสอบ strength meter สำหรับรหัสผ่านแข็งแกร่ง,"- เปิด register.html","1. พิมพ์ Password: Tr0ub4dor&3!xY (strong)
+2. ดู strength bar",Password: Tr0ub4dor&3!xY,"- strength bar แสดงสีเขียว / ข้อความ แข็งแกร่งมาก",P3,Functional,Yes
+REG-045,Registration,UX,Password Toggle Visibility,ทดสอบปุ่มแสดง/ซ่อนรหัสผ่าน,"- เปิด register.html","1. กรอก Password: Test@1234
+2. คลิกปุ่ม 👁 (toggle)
+3. ตรวจสอบ input type
+4. คลิกอีกครั้ง",Password: Test@1234,"- ครั้งแรก: input type เปลี่ยนเป็น text (เห็นรหัสผ่าน)
+- ครั้งที่สอง: กลับเป็น password (ซ่อน)",P3,Functional,Yes
+REG-046,Registration,UX,Keyboard Navigation,ทดสอบ tab order ของ form fields,"- เปิด register.html","1. ใช้ Tab key เดินผ่านทุก field
+2. ตรวจสอบลำดับ",Tab navigation,"- Tab เดินตามลำดับ: username > email > fullname > phone > password > confirm > captcha > terms > submit",P3,Usability,Yes
+REG-047,Registration,UX,Submit by Enter Key,กด Enter เพื่อ submit form,"- เปิด register.html
+- กรอกข้อมูลถูกต้องทุก field","1. อยู่ที่ field สุดท้าย
+2. กด Enter",Enter key,"- ระบบ submit form เหมือนกดปุ่ม",P3,Functional,Yes
+REG-048,Registration,UX,Register While Logged In,พยายามเปิด register.html ขณะ login อยู่,"- login อยู่ในระบบแล้ว","1. เปิด register.html ขณะ login อยู่",มี session,"- Redirect ไปหน้า home.html อัตโนมัติ
+- ไม่แสดงหน้า register",P2,Functional,Yes
+REG-049,Registration,UX,Double Click Submit,double-click ปุ่ม submit,"- เปิด register.html
+- กรอกข้อมูลถูกต้อง","1. กรอกข้อมูลถูกต้อง
+2. Double-click ปุ่มสมัครสมาชิก",Double-click submit,"- ไม่สมัครซ้ำ 2 ครั้ง
+- มีการป้องกัน double submission",P2,Functional,Yes
+REG-050,Registration,Security,CAPTCHA Answer in DOM,ตรวจสอบว่า CAPTCHA answer ถูกเก็บใน DOM,"- เปิด register.html","1. เปิด register.html
+2. ใช้ DevTools ตรวจสอบ #captcha-answer hidden input
+3. อ่านค่า value",DevTools inspection,"[BUG-002] CAPTCHA answer ถูกเก็บใน hidden input #captcha-answer - สามารถอ่านได้จาก DOM
+ควร: เก็บ server-side เท่านั้น",P1,Security,Yes
+REG-051,Registration,Security,CAPTCHA Not Refreshed After Wrong,CAPTCHA ไม่ refresh หลังตอบผิด,"- เปิด register.html","1. ตอบ CAPTCHA ผิด
+2. ดูว่าโจทย์เปลี่ยนไหม",CAPTCHA wrong answer,"[BUG-007] โจทย์เดิมยังแสดงอยู่ - สามารถ retry ด้วยคำตอบเดิมได้
+ควร: รีเฟรชโจทย์ใหม่ทุกครั้งที่ตอบผิด",P2,Security,Yes
+REG-052,Registration,Security,Leading Trailing Spaces in Username,กรอก username มี space ด้านหน้า/หลัง,"- เปิด register.html","1. กรอก Username: ' testuser ' (มี space)
+2. คลิกสมัครสมาชิก",Username: ' testuser ' (with spaces),"- ระบบ trim spaces ก่อน validate
+- username ที่เก็บคือ 'testuser'",P3,Functional,Yes
+REG-053,Registration,Security,Password Same as Username,รหัสผ่านเหมือนกับ username,"- เปิด register.html","1. กรอก Username: testuser
+2. กรอก Password: testuser (ตัวเล็กล้วน ไม่ผ่าน policy)
+3. หรือ Testuser@1 (ผ่าน policy แต่เหมือน username)",Password = Username,"- ควรแสดง warning ว่า password เหมือน username
+- ปัจจุบันระบบไม่ตรวจ (minor gap)",P3,Security,Yes
+REG-054,Registration,Security,Full Name XSS Stored,ตรวจสอบ XSS ที่เก็บใน storage แล้ว render บนหน้า profile,"- เปิด register.html","1. สมัครด้วย Full Name: <img src=x onerror=alert('XSS')>
+2. ไปดูหน้า profile.html
+3. ดูว่า full name ถูก render อย่างไร",Full Name: XSS payload,"- ถ้า profile.html ใช้ textContent: ไม่มี alert (ปลอดภัย)
+- ถ้าใช้ innerHTML: มี alert (BUG)",P1,Security,Yes
+LOG-001,Login,Happy Path,Valid Login,Login สำเร็จด้วยข้อมูลถูกต้อง,"- มี account: user@test.com / Test@1234","1. เปิด index.html
+2. กรอก Email: user@test.com
+3. กรอก Password: Test@1234
+4. คลิก เข้าสู่ระบบ","Email: user@test.com
+Password: Test@1234","- Login สำเร็จ
+- Redirect ไป home.html
+- แสดงชื่อ user บนหน้า home",P1,Functional,Yes
+LOG-002,Login,Validation,Empty Email,Submit โดยไม่กรอก Email,"- เปิด index.html","1. ปล่อย Email ว่าง
+2. กรอก Password: Test@1234
+3. คลิกเข้าสู่ระบบ",Email: (ว่าง),"- error: กรุณากรอกอีเมล",P2,Functional,Yes
+LOG-003,Login,Validation,Empty Password,Submit โดยไม่กรอก Password,"- เปิด index.html","1. กรอก Email: user@test.com
+2. ปล่อย Password ว่าง
+3. คลิกเข้าสู่ระบบ",Password: (ว่าง),"- error: กรุณากรอกรหัสผ่าน",P2,Functional,Yes
+LOG-004,Login,Validation,Empty Both Fields,Submit โดยไม่กรอกทั้ง Email และ Password,"- เปิด index.html","1. ไม่กรอกข้อมูลใดๆ
+2. คลิกเข้าสู่ระบบ",(ทุก field ว่าง),"- error ทั้งสอง field",P2,Functional,Yes
+LOG-005,Login,Validation,Invalid Email Format,กรอก Email ที่ไม่ถูก format,"- เปิด index.html","1. กรอก Email: notanemail
+2. กรอก Password: Test@1234
+3. คลิกเข้าสู่ระบบ",Email: notanemail,"- error: รูปแบบอีเมลไม่ถูกต้อง",P2,Functional,Yes
+LOG-006,Login,Authentication,Wrong Password,กรอกรหัสผ่านไม่ถูกต้อง,"- มี account: user@test.com / Test@1234","1. กรอก Email: user@test.com
+2. กรอก Password: WrongPass!1
+3. คลิกเข้าสู่ระบบ",Password: WrongPass!1 (ผิด),"- แสดง error message
+- ไม่ redirect",P1,Functional,Yes
+LOG-007,Login,Authentication,Non-Existent Email,กรอก Email ที่ไม่มีในระบบ,"- เปิด index.html","1. กรอก Email: noone@notexist.com
+2. กรอก Password: Test@1234
+3. คลิกเข้าสู่ระบบ",Email: noone@notexist.com,"- แสดง error message generic (ไม่ระบุว่า email ไม่มีหรือ password ผิด)
+[BUG-001]: ระบบแสดง message ต่างกันทำให้ enumerate ได้",P1,Security,Yes
+LOG-008,Login,Security,User Enumeration,ตรวจสอบ error message ของ wrong email vs wrong password,"- มี account: exist@test.com / Test@1234","1. Login ด้วย wrong email: noone@fake.com / Test@1234 - บันทึก error
+2. Login ด้วย wrong password: exist@test.com / WrongPass - บันทึก error
+3. เปรียบเทียบ message","Email ถูก/Password ผิด vs Email ผิด","[BUG-001] Error message ต่างกัน:
+- Email ไม่มี: 'ไม่พบบัญชีที่ใช้อีเมลนี้'
+- Password ผิด: 'รหัสผ่านไม่ถูกต้อง'
+ควร: ใช้ message เดียวกัน generic",P1,Security,Yes
+LOG-009,Login,Security,Brute Force - 1st Attempt,ป้อนรหัสผ่านผิดครั้งที่ 1,"- มี account: lock@test.com","1. กรอก Email: lock@test.com
+2. กรอก Password: WrongPass!1
+3. คลิกเข้าสู่ระบบ",Wrong password attempt 1,"- แสดง error
+- แสดงจำนวนครั้งที่เหลือ (เหลือ 4 ครั้ง)",P1,Security,Yes
+LOG-010,Login,Security,Brute Force - 4th Attempt,ป้อนรหัสผ่านผิดครั้งที่ 4,"- lock@test.com มี 3 wrong attempts แล้ว","1. กรอก Email: lock@test.com
+2. กรอก Password: WrongPass!1
+3. คลิกเข้าสู่ระบบ",Wrong password attempt 4,"- แสดง error
+- แสดงว่าเหลือ 1 ครั้ง",P1,Security,Yes
+LOG-011,Login,Security,Brute Force - 5th Attempt (Lockout),ป้อนรหัสผ่านผิดครั้งที่ 5 - ต้องถูก lock,"- lock@test.com มี 4 wrong attempts แล้ว","1. กรอก Email: lock@test.com
+2. กรอก Password: WrongPass!1
+3. คลิกเข้าสู่ระบบ",Wrong password attempt 5,"- บัญชีถูกล็อค
+- แสดง lockout warning พร้อม countdown timer",P1,Security,Yes
+LOG-012,Login,Security,Login with Locked Account (Correct Password),Login ด้วยรหัสถูกแต่บัญชีถูก lock,"- lock@test.com ถูก lock แล้ว","1. กรอก Email: lock@test.com
+2. กรอก Password: Test@1234 (ถูกต้อง)
+3. คลิกเข้าสู่ระบบ",Correct password but locked,"- ยังคง lock อยู่ - ไม่ login แม้รหัสถูก
+- แสดง lockout message",P1,Security,Yes
+LOG-013,Login,Security,Login After Lockout Expires,Login หลัง lockout หมดเวลา,"- lock@test.com ถูก lock และ lockout expired","1. รอ lockout หมดเวลา (5 นาที)
+2. กรอก Email: lock@test.com
+3. กรอก Password: Test@1234
+4. คลิกเข้าสู่ระบบ",After lockout expires,"- Login สำเร็จหลัง lockout หมด",P1,Security,Yes
+LOG-014,Login,Security,Attempt Counter Not Reset After Login,ตรวจสอบว่า attempt counter รีเซ็ตหลัง login สำเร็จ,"- มี user@test.com ที่มี 3 failed attempts แล้ว","1. Login สำเร็จด้วย user@test.com
+2. Logout
+3. Login ด้วย wrong password 2 ครั้ง
+4. ดูว่า counter เริ่มจาก 4 หรือ 1","Login หลัง 3 failed attempts","[BUG-008] Counter ไม่ reset หลัง login สำเร็จ - wrong attempt ครั้งที่ 3 อาจ lock ทันที
+ควร: reset counter เป็น 0 เมื่อ login สำเร็จ",P2,Security,Yes
+LOG-015,Login,Security,SQL Injection in Email,กรอก SQL injection ใน email field,"- เปิด index.html","1. กรอก Email: admin'--
+2. กรอก Password: anything
+3. คลิกเข้าสู่ระบบ",Email: admin'--,"- ไม่ login สำเร็จ
+- ไม่ crash
+- แสดง error ปกติ",P1,Security,Yes
+LOG-016,Login,Security,SQL Injection in Password,กรอก SQL injection ใน password field,"- เปิด index.html","1. กรอก Email: user@test.com
+2. กรอก Password: ' OR '1'='1
+3. คลิกเข้าสู่ระบบ",Password: ' OR '1'='1,"- ไม่ bypass authentication
+- ไม่ login สำเร็จ",P1,Security,Yes
+LOG-017,Login,Security,Email Case Sensitivity,ตรวจสอบ case sensitivity ของ email,"- มี account: user@test.com","1. กรอก Email: USER@TEST.COM (uppercase)
+2. กรอก Password: Test@1234
+3. คลิกเข้าสู่ระบบ",Email: USER@TEST.COM,"[BUG-006] Login ไม่สำเร็จ เพราะ comparison เป็น case-sensitive
+ควร: email comparison ไม่ case-sensitive",P2,Security,Yes
+LOG-018,Login,Feature,Remember Me Checked,ทดสอบ Remember Me ติ๊ก,"- มี account: user@test.com","1. กรอก credentials ถูกต้อง
+2. ติ๊ก Remember Me
+3. Login
+4. ปิด browser tab
+5. เปิดใหม่",Remember Me: checked,"- Session ยังคงอยู่หลังปิด tab
+- ไม่ต้อง login ใหม่",P2,Functional,Yes
+LOG-019,Login,Feature,Remember Me Expiry,Remember Me token ต้องหมดอายุในเวลาที่เหมาะสม,"- Login ด้วย Remember Me","1. Login พร้อม Remember Me
+2. ตรวจสอบ session ใน localStorage
+3. ดู TTL / expiry ของ token",Remember Me session,"[BUG-003] Token ไม่มี expiry - session อยู่ได้ตลอดกาล
+ควร: Remember Me ควร expire ภายใน 30 วัน",P2,Security,Yes
+LOG-020,Login,Security,Direct URL to Protected Page,เข้าหน้า home/profile โดยตรงโดยไม่ login,"- ไม่มี session","1. พิมพ์ URL: home.html โดยตรง",ไม่มี session,"- Redirect ไปหน้า login
+- ไม่สามารถเข้าหน้า protected ได้",P1,Security,Yes
+LOG-021,Login,Security,Back Button After Logout,กด Back หลัง logout,"- login อยู่","1. Login สำเร็จ
+2. Logout
+3. กด Back button ของ browser",Back button after logout,"- ไม่กลับไปหน้า home แบบ authenticated
+- Redirect ไปหน้า login",P2,Security,Yes
+LOG-022,Login,Security,XSS in Login Email Field,กรอก XSS ใน email field ของ login,"- เปิด index.html","1. กรอก Email: <script>alert(1)</script>@test.com
+2. คลิกเข้าสู่ระบบ",Email: XSS payload,"- error: รูปแบบอีเมลไม่ถูกต้อง (ไม่ execute)
+- ไม่มี alert popup",P1,Security,Yes
+LOG-023,Login,UX,Password Toggle in Login,ทดสอบ toggle password ใน login page,"- เปิด index.html","1. กรอก Password
+2. คลิก 👁 toggle",Password toggle,"- แสดง/ซ่อนรหัสผ่าน toggle ได้",P3,Functional,Yes
+LOG-024,Login,UX,Login While Already Logged In,เปิด login page ขณะ login อยู่,"- login อยู่ในระบบ","1. เปิด index.html ขณะ login อยู่",มี active session,"- Redirect ไปหน้า home.html อัตโนมัติ",P2,Functional,Yes
+LOG-025,Login,Security,Password Not Exposed in URL,ตรวจสอบว่า password ไม่ปรากฎใน URL,"- เปิด index.html","1. Login สำเร็จ
+2. ตรวจสอบ URL bar หลัง submit",Login form submit,"- Password ไม่ปรากฎใน URL
+- Method ต้องเป็น (form ไม่มี action ใช้ JS)",P1,Security,Yes
+LOG-026,Login,Security,Session Persistence After Page Refresh,Session คงอยู่หลัง refresh,"- login อยู่","1. Login สำเร็จที่ home.html
+2. Refresh หน้า (F5)",Refresh หน้า home,"- ยังคง login อยู่ ไม่ถูก redirect",P2,Functional,Yes
+LOG-027,Login,Security,Lockout Timer Countdown,ตรวจสอบ countdown timer ระหว่าง lockout,"- account ถูก lock,"1. Lock account
+2. ดู countdown timer
+3. ตรวจสอบว่า timer นับถอยหลัง",Lockout countdown,"- Timer แสดงวินาทีที่เหลือ
+- นับถอยหลังอย่างถูกต้อง",P2,Functional,Yes
+LOG-028,Login,UX,Error Message Cleared on New Input,Error message หายเมื่อพิมพ์ใหม่,"- มี error แสดงอยู่","1. กรอก Email ผิด - เห็น error
+2. แก้ไข Email
+3. ดู error message",กรอกใหม่,"- Error message หายหรือ update เมื่อ input เปลี่ยน",P3,Usability,Yes
+LOG-029,Login,Security,Multiple Tabs Login,Login ในหลาย tab พร้อมกัน,"- browser รองรับหลาย tab","1. Login ที่ Tab 1
+2. เปิด Tab 2 > index.html
+3. ตรวจสอบสถานะ",Multiple tabs,"- Tab 2 ควร redirect ไป home (session share ใน localStorage)",P2,Functional,Yes
+LOG-030,Login,Security,Special Characters in Password Login,Login ด้วย password ที่มี special chars,"- มี account ที่ password มี special chars","1. Login ด้วย password: T€$t@1234#™
+2. ตรวจสอบ login สำเร็จ",Special chars in password,"- Login สำเร็จ - special chars ไม่ถูก strip",P2,Functional,Yes
+HOME-001,Home Page,Access Control,Redirect Without Login,เข้าหน้า home.html โดยไม่มี session,"- ไม่มี session","1. เปิด home.html โดยตรง",ไม่มี session,"- Redirect ไปหน้า index.html ทันที",P1,Security,Yes
+HOME-002,Home Page,Display,Welcome Message Shows Username,ตรวจสอบ welcome message แสดง username ถูกต้อง,"- login ด้วย username: testuser01","1. Login สำเร็จ
+2. ดูหน้า home.html",Login เป็น testuser01,"- แสดง 'ยินดีต้อนรับ, testuser01!'",P2,Functional,Yes
+HOME-003,Home Page,Security,XSS via Username in Welcome,ตรวจสอบ XSS ผ่าน username ใน welcome message,"- สมัครด้วย username ที่มี XSS (ถ้าผ่าน validation)","1. Login ด้วย user ที่มี XSS payload ใน display name
+2. ดูหน้า home",XSS in welcome message,"[BUG-004] ถ้า welcome message ใช้ innerHTML - XSS จะ execute
+ควร: ใช้ textContent แทน innerHTML",P1,Security,Yes
+HOME-004,Home Page,Navigation,Profile Link Works,ลิงก์ ข้อมูลส่วนตัว ไปหน้า profile ได้,"- login อยู่","1. คลิก ข้อมูลส่วนตัว ใน navbar หรือ menu card",คลิก profile link,"- Redirect ไปหน้า profile.html",P2,Functional,Yes
+HOME-005,Home Page,Feature,Logout Works,ปุ่ม logout ทำงานได้,"- login อยู่","1. คลิกปุ่ม ออกจากระบบ",คลิก logout,"- Session ถูกลบ
+- Redirect ไปหน้า index.html",P1,Functional,Yes
+HOME-006,Home Page,Display,Member Since Date,แสดงวันที่สมัครสมาชิกถูกต้อง,"- login อยู่","1. Login สำเร็จ
+2. ดู member since บนหน้า home",วันที่สมัคร,"- แสดงวันที่สมัครเป็นรูปแบบ dd/mm/yyyy (ไทย)",P3,Functional,Yes
+HOME-007,Home Page,Navigation,Brand Logo Link,คลิก Logo ที่ navbar,"- login อยู่","1. คลิก SecureApp logo ใน navbar",คลิก brand logo,"- Refresh / stay ที่ home.html",P3,Functional,Yes
+HOME-008,Home Page,UX,Page Title,ตรวจสอบ page title,"- login อยู่","1. ดู browser tab title",ดู page title,"- Title แสดง 'SecureApp - หน้าแรก'",P3,Functional,Yes
+HOME-009,Home Page,UX,Responsive - Mobile View,ตรวจสอบ responsive layout บน mobile,"- login อยู่","1. เปิดหน้า home
+2. ย่อ viewport เป็น 375px
+3. ดู layout",Mobile viewport 375px,"- Layout ยังอ่านได้ ไม่แตกหัก
+- Menu grid ปรับขนาดได้",P3,Usability,Yes
+HOME-010,Home Page,Security,Session After Browser Refresh,Session คงอยู่หลัง refresh,"- login อยู่","1. Login แล้วอยู่ที่ home.html
+2. กด F5 refresh",Refresh หน้า,"- ยัง login อยู่ แสดงข้อมูล user ถูกต้อง",P2,Functional,Yes
+PROF-001,Profile,Access Control,View Profile Without Login,เข้าหน้า profile.html โดยไม่มี session,"- ไม่มี session","1. เปิด profile.html โดยตรง",ไม่มี session,"- Redirect ไปหน้า index.html ทันที",P1,Security,Yes
+PROF-002,Profile,Display,All Fields Displayed,ตรวจสอบว่า field ทั้งหมดแสดงบนหน้า profile,"- login อยู่","1. Login สำเร็จ
+2. ไปหน้า profile.html
+3. ตรวจสอบทุก field",Login user พร้อมข้อมูลครบ,"- แสดง: ชื่อผู้ใช้ / อีเมล / ชื่อ-นามสกุล / เบอร์โทร / วันที่สมัคร",P2,Functional,Yes
+PROF-003,Profile,Display,Username Displayed Correctly,Username แสดงถูกต้อง,"- login ด้วย testuser01","1. ไปหน้า profile.html",Username: testuser01,"- แสดง username: testuser01 ถูกต้อง",P2,Functional,Yes
+PROF-004,Profile,Display,Email Displayed Correctly,Email แสดงถูกต้อง,"- login ด้วย user@test.com","1. ไปหน้า profile.html",Email: user@test.com,"- แสดง email ถูกต้อง",P2,Functional,Yes
+PROF-005,Profile,Display,Phone Display When Empty,แสดงอะไรเมื่อไม่มีเบอร์โทร,"- user ไม่มี phone","1. Login ด้วย user ที่ไม่มี phone
+2. ไปหน้า profile",ไม่มี phone,"- แสดง '-' หรือ 'ไม่ระบุ' แทนค่าว่าง
+- ไม่แสดง undefined/null",P3,Functional,Yes
+PROF-006,Profile,Display,Avatar Initial,ตรวจสอบ avatar แสดงตัวอักษรแรก,"- login อยู่","1. ไปหน้า profile
+2. ดู avatar circle",Full Name: สมชาย ใจดี,"- Avatar แสดง 'ส' (ตัวอักษรแรก)",P3,Functional,Yes
+PROF-007,Profile,Feature,Change Password - Happy Path,เปลี่ยนรหัสผ่านสำเร็จ,"- login อยู่
+- password ปัจจุบัน: Test@1234","1. กรอก Current Password: Test@1234
+2. กรอก New Password: NewPass@5678
+3. กรอก Confirm New: NewPass@5678
+4. คลิกเปลี่ยนรหัสผ่าน","Current: Test@1234
+New: NewPass@5678","- แสดงข้อความสำเร็จ
+- Logout แล้ว login ด้วยรหัสใหม่ได้",P1,Functional,Yes
+PROF-008,Profile,Feature,Change Password - Wrong Current,กรอก Current Password ผิด,"- login อยู่","1. กรอก Current Password: WrongPass!1
+2. กรอก New Password: NewPass@5678
+3. คลิกเปลี่ยนรหัสผ่าน",Current: ผิด,"- error: รหัสผ่านปัจจุบันไม่ถูกต้อง
+- รหัสผ่านไม่เปลี่ยน",P1,Functional,Yes
+PROF-009,Profile,Feature,Change Password - New Password Too Weak,New Password ไม่ตรงนโยบาย,"- login อยู่","1. กรอก Current Password: Test@1234
+2. กรอก New Password: weakpass (ไม่ผ่าน policy)
+3. คลิกเปลี่ยนรหัสผ่าน",New Password: weakpass,"- error: รหัสผ่านใหม่ไม่ตรงตามนโยบาย",P2,Functional,Yes
+PROF-010,Profile,Feature,Change Password - Confirm Mismatch,New Password กับ Confirm ไม่ตรงกัน,"- login อยู่","1. กรอก New Password: NewPass@5678
+2. กรอก Confirm: DifferentPass@9
+3. คลิกเปลี่ยนรหัสผ่าน","New: NewPass@5678
+Confirm: DifferentPass@9","- error: รหัสผ่านใหม่ไม่ตรงกัน",P2,Functional,Yes
+PROF-011,Profile,Feature,Change Password - Same as Current,New Password เหมือน Current Password,"- login อยู่","1. กรอก Current: Test@1234
+2. กรอก New: Test@1234 (เหมือนเดิม)
+3. คลิกเปลี่ยนรหัสผ่าน",New = Current,"- ควรแสดง warning ว่ารหัสผ่านใหม่เหมือนเดิม
+- ปัจจุบันระบบยังไม่ตรวจ (gap)",P3,Security,Yes
+PROF-012,Profile,Navigation,Nav Home Link,คลิก หน้าแรก ใน navbar ของ profile,"- อยู่ที่หน้า profile","1. คลิกลิงก์ หน้าแรก ใน navbar",คลิก home link,"- Redirect ไปหน้า home.html",P2,Functional,Yes
+PROF-013,Profile,Navigation,Logout from Profile,Logout จากหน้า profile,"- อยู่ที่หน้า profile","1. คลิกปุ่ม ออกจากระบบ",คลิก logout,"- Session ลบ
+- Redirect ไป index.html",P1,Functional,Yes
+PROF-014,Profile,Security,Profile Data Matches Registered Data,ข้อมูลใน profile ตรงกับที่สมัคร,"- สมัครด้วยข้อมูลที่กำหนด","1. Register ด้วยข้อมูลที่กำหนด
+2. ไปดูหน้า profile",ข้อมูลที่สมัคร,"- ทุก field ใน profile ตรงกับที่สมัครทุกประการ",P2,Functional,Yes
+PROF-015,Profile,Security,Reset Change Password Form,ปุ่ม ยกเลิก ล้าง form เปลี่ยนรหัสผ่าน,"- อยู่หน้า profile
+- กรอกข้อมูลในฟอร์มแล้ว","1. กรอกข้อมูลใน change password form
+2. คลิปุ่ม ยกเลิก",คลิก cancel,"- Form ถูก reset (ทุก field ว่าง)",P3,Functional,Yes
+SEC-001,Security,CAPTCHA,CAPTCHA Answer Exposed in DOM,ตรวจสอบ CAPTCHA answer ใน HTML source,"- เปิด register.html","1. เปิด register.html
+2. คลิกขวา > Inspect Element
+3. ค้นหา id='captcha-answer'",Browser DevTools,"[BUG-002] <input type='hidden' id='captcha-answer' value='15'> มองเห็นได้ใน DOM
+ควร: validate server-side เท่านั้น",P1,Security,Yes
+SEC-002,Security,Session,Session Token Never Expires,ตรวจสอบ expiry ของ session token,"- login ด้วย remember me","1. Login พร้อม Remember Me
+2. ตรวจ localStorage ใน DevTools
+3. ดู createdAt และ expiry field",localStorage inspection,"[BUG-003] Session ไม่มี expiry timestamp
+ควร: มี expiresAt field และ check ทุกครั้ง",P1,Security,Yes
+SEC-003,Security,Authentication,Lockout Counter Not Reset,ตรวจสอบว่า lockout counter ไม่ reset หลัง login,"- มี account ที่มี failed attempts","1. ทำ 3 failed attempts สำหรับ user
+2. Login สำเร็จ
+3. ดู attempt counter ใน localStorage",ดู localStorage,"[BUG-008] secureapp_attempts ยังมีค่าเดิมอยู่หลัง login สำเร็จ
+ควร: reset counter เป็น 0 หลัง login สำเร็จ",P2,Security,Yes
+SEC-004,Security,XSS,Stored XSS via Username on Home,ตรวจสอบ Stored XSS บน home page,"- สมัครด้วย full name ที่มี XSS","1. สมัครด้วย full name ที่มี XSS payload
+2. Login
+3. ดูหน้า home",Full name: XSS payload,"[BUG-004] innerHTML ใน initHomePage() ทำให้ XSS execute ได้บน home page",P1,Security,Yes
+SEC-005,Security,Password,Common Password Pattern Rated Strong,ตรวจสอบ password strength meter สำหรับ common pattern,"- เปิด register.html","1. พิมพ์ Password: Password1!
+2. ดู strength label",Password: Password1!,"[BUG-005] Strength meter แสดง 'แข็งแกร่งมาก' แต่ Password1! เป็น common pattern
+ควร: ตรวจสอบ common passwords dictionary",P2,Security,Yes
+SEC-006,Security,Email,Email Case Sensitive Login Bug,ตรวจสอบ email case sensitivity ใน login,"- มี account: user@test.com","1. Login ด้วย USER@TEST.COM
+2. ตรวจสอบผล",Email: USER@TEST.COM,"[BUG-006] Login ล้มเหลว เพราะ comparison case-sensitive
+ควร: email.toLowerCase() ก่อนเปรียบเทียบ",P2,Security,Yes
+SEC-007,Security,CAPTCHA,CAPTCHA Replay Attack,ใช้ CAPTCHA answer เดิมซ้ำ,"- เปิด register.html","1. อ่านคำตอบจาก #captcha-answer hidden input
+2. ส่งฟอร์มผิดแต่จำ captcha answer
+3. ส่งซ้ำด้วย answer เดิม",CAPTCHA replay,"[BUG-007] CAPTCHA ไม่ refresh - answer เดิมยังใช้ได้
+ควร: generate ใหม่ทุก submission",P2,Security,Yes
+SEC-008,Security,Session,Session Not Invalidated on Logout,ตรวจสอบ session หลัง logout,"- login อยู่","1. Login และจด session data ใน localStorage
+2. Logout
+3. Manually restore session ใน localStorage
+4. Refresh หน้า home",Restore session manually,"ถ้า session ถูก restore ได้หลัง logout → session fixation vulnerability
+ปัจจุบัน: clearSession() ลบ localStorage แต่ token ไม่มีการ revoke server-side",P2,Security,Yes
+SEC-009,Security,Registration,No Rate Limiting on Registration,ตรวจสอบ rate limiting สำหรับ registration,"- เปิด register.html","1. สมัคร 10 ครั้งในเวลาสั้น (ต่างกันเล็กน้อย)
+2. ดูว่ามีการ block หรือไม่",ลงทะเบียนซ้ำหลายครั้ง,"ระบบไม่มี rate limiting สำหรับ registration
+ควร: จำกัด registration จาก IP เดียวกัน",P2,Security,Yes
+SEC-010,Security,Information,Error Message Information Disclosure,ตรวจสอบ error message ไม่เปิดเผยข้อมูลมากเกิน,"- เปิด index.html","1. Login ด้วย email ที่ไม่มีในระบบ
+2. บันทึก error message
+3. Login ด้วย email ถูกแต่ password ผิด
+4. เปรียบเทียบ message","Email: noexist@test.com
+Password: anything","[BUG-001] ข้อความต่างกันทำให้ attackers รู้ว่า email มีหรือไม่มีในระบบ",P1,Security,Yes
+SEC-011,Security,Input,Long Input Buffer Overflow Attempt,กรอกข้อมูลยาวมากใน all fields,"- เปิด register.html","1. กรอกทุก field ด้วยข้อความยาว 10000 ตัวอักษร
+2. คลิกสมัครสมาชิก",Input: 10000 chars,"- ระบบไม่ crash
+- มี maxlength หรือ validation จำกัดความยาว",P2,Security,Yes
+SEC-012,Security,Navigation,Open Redirect via URL Parameter,ตรวจสอบ open redirect vulnerability,"- เปิด index.html","1. เปิด index.html?redirect=https://evil.com
+2. Login สำเร็จ
+3. ดู redirect destination",URL: index.html?redirect=evil.com,"ถ้า redirect ไป evil.com = open redirect vulnerability
+ปัจจุบัน: ระบบไม่รับ redirect parameter",P2,Security,Yes
+SEC-013,Security,Clickjacking,Page Embeddable in iFrame,ตรวจสอบ clickjacking protection,"- เปิด browser","1. สร้าง HTML ที่ embed login page ใน <iframe>
+2. ดูว่า page โหลดได้หรือไม่",iframe embedding,"ถ้า page โหลดใน iframe = clickjacking vulnerable
+ควร: X-Frame-Options header (ไม่มีใน pure HTML demo)",P3,Security,No
+SEC-014,Security,Cookie,Session Storage Type,ตรวจสอบว่า session ถูกเก็บอย่างไร,"- login อยู่","1. ดู Application > localStorage ใน DevTools
+2. ดู structure ของ secureapp_session",DevTools inspection,"- Session เก็บใน localStorage (ตาม design)
+- ถ้าเป็น production ควรใช้ httpOnly cookie แทน",P2,Security,No
+SEC-015,Security,Registration,Username Only Numbers,กรอก username เป็นตัวเลขล้วน,"- เปิด register.html","1. กรอก Username: 12345 (5 digits)
+2. กรอกข้อมูลอื่นถูกต้อง
+3. คลิกสมัครสมาชิก",Username: 12345,"- Regex /^[a-zA-Z0-9_-]{3,20}$/ ยอมรับ
+- สมัครสำเร็จ (แต่ควรพิจารณา policy ว่าอนุญาตหรือไม่)",P3,Functional,Yes

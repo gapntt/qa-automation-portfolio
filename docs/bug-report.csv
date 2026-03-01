@@ -1,0 +1,114 @@
+Bug_ID,Title,Module,Severity,Priority,Status,Steps_to_Reproduce,Expected_Result,Actual_Result,Root_Cause,Environment,Reporter,Date_Found,Affected_TC,Notes
+BUG-001,User Enumeration via Different Login Error Messages,Login,P1-Critical,P1,Open,"1. เปิด index.html
+2. Login ด้วย email ที่ไม่มีในระบบ: ghost@notexist.com / anypass
+3. สังเกต error message
+4. Login ด้วย email ถูกแต่ password ผิด: realuser@test.com / wrongpass
+5. สังเกต error message
+6. เปรียบเทียบทั้งสอง","Error message ควรเหมือนกันทั้งสองกรณี เช่น: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'","กรณี email ไม่มี: 'ไม่พบบัญชีที่ใช้อีเมลนี้'
+กรณี password ผิด: 'รหัสผ่านไม่ถูกต้อง'
+ทำให้ attacker รู้ว่า email ไหนมีในระบบ","app.js line ~140: Auth.login() return error message ต่างกันสองกรณี","Chrome 120 / Firefox 120","QA-01",2026-02-28,"LOG-007, LOG-008, SEC-010","Fix: ใช้ generic message 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' ทั้งสองกรณี"
+BUG-002,CAPTCHA Answer Exposed in Hidden DOM Element,Registration,P1-Critical,P1,Open,"1. เปิด register.html
+2. เปิด DevTools > Elements
+3. ค้นหา id='captcha-answer'
+4. อ่านค่า value attribute","CAPTCHA answer ต้องไม่มองเห็นจาก client-side","hidden input #captcha-answer เก็บค่าตอบ CAPTCHA ไว้ใน DOM
+ตัวอย่าง: <input type='hidden' id='captcha-answer' value='15'>
+ทำให้อ่านคำตอบได้โดยตรงจาก DevTools และ bypass CAPTCHA ได้","register.html line: <input type='hidden' id='captcha-answer'>
+app.js: captchaAnswerHidden.value = captchaData.answer; // BUG-002 comment","Chrome 120","QA-01",2026-02-28,"REG-050, SEC-001","Fix: validate CAPTCHA server-side, อย่าเก็บ answer ใน client DOM"
+BUG-003,Remember Me Session Token Never Expires,Login,P1-Critical,P2,Open,"1. Login ด้วย Remember Me ติ๊ก
+2. เปิด DevTools > Application > localStorage
+3. ตรวจสอบ key: secureapp_session
+4. ดู object ว่ามี expiresAt หรือ ttl หรือไม่","Session ที่มี Remember Me ควรมี expiry (เช่น 30 วัน)
+และระบบควรตรวจ expiry ทุกครั้งที่เรียก requireAuth()","secureapp_session ใน localStorage:
+{userId: '...', username: '...', createdAt: ..., remember: true}
+ไม่มี expiresAt - session อยู่ได้ตลอดกาล","app.js: Auth.createSession() ไม่สร้าง expiresAt แม้ remember=true
+Auth.requireAuth() ไม่ตรวจ expiry","Chrome 120","QA-01",2026-02-28,"LOG-019, SEC-002","Fix: เพิ่ม expiresAt = Date.now() + (remember ? 30*24*60*60*1000 : 24*60*60*1000) และตรวจใน requireAuth()"
+BUG-004,Stored XSS via innerHTML in Home Page Welcome Message,Home Page,P1-Critical,P1,Open,"1. Register ด้วย Full Name ที่มี XSS: <img src=x onerror=alert('XSS-BUG004')>
+2. Login สำเร็จ
+3. ดูหน้า home.html
+4. สังเกต welcome message area","Welcome message แสดง username/fullname เป็น text ล้วน ไม่ execute HTML","alert('XSS-BUG004') ถูก execute เมื่อเปิดหน้า home.html
+XSS payload ถูก execute ผ่าน innerHTML","app.js initHomePage():
+welcomeEl.innerHTML = `ยินดีต้อนรับ, <strong>${user.username}</strong>!`;
+ใช้ innerHTML แทน textContent ทำให้ inject HTML ได้","Chrome 120","QA-01",2026-02-28,"REG-038, REG-054, HOME-003, SEC-004","Fix: เปลี่ยน innerHTML เป็น textContent หรือใช้ DOMPurify sanitize ก่อน"
+BUG-005,Password Strength Meter Rates Common Passwords as Very Strong,Registration,P2-High,P2,Open,"1. เปิด register.html
+2. พิมพ์ Password: Password1!
+3. ดู strength label","Password1! เป็น common password ที่พบใน breach databases ควรแสดง warning
+strength ควร Medium หรือ Weak สำหรับ pattern ที่รู้จัก","Strength bar แสดง 100% สีเขียว label 'แข็งแกร่งมาก'
+ทั้งที่ Password1! อยู่ใน top breach lists","app.js PasswordUtils.getStrength():
+ตรวจแค่ character types และความยาว
+ไม่มี common password dictionary check","Chrome 120","QA-01",2026-02-28,"REG-043, SEC-005","Fix: เพิ่ม common password list check หรือ integration กับ HaveIBeenPwned API"
+BUG-006,Login Email Comparison is Case-Sensitive,Login,P2-High,P2,Open,"1. Register ด้วย email: user@test.com
+2. Logout
+3. Login ด้วย email: USER@TEST.COM (uppercase)
+4. กรอก password ถูกต้อง
+5. คลิก Login","Login สำเร็จ เพราะ email ไม่ควร case-sensitive ตาม RFC 5321","Login ล้มเหลว แสดง error: 'ไม่พบบัญชีที่ใช้อีเมลนี้'","app.js Auth.login():
+const user = users.find(u => u.email === email); // case-sensitive comparison
+ควรเป็น u.email.toLowerCase() === email.toLowerCase()","Chrome 120","QA-01",2026-02-28,"LOG-017, SEC-006","Fix: เปลี่ยนเป็น u.email.toLowerCase() === email.toLowerCase() ทั้งใน login และ register"
+BUG-007,CAPTCHA Not Regenerated After Wrong Answer (Replay Attack),Registration,P2-High,P2,Open,"1. เปิด register.html
+2. อ่านคำตอบ CAPTCHA จาก DevTools (#captcha-answer)
+3. กรอกฟอร์มพร้อม CAPTCHA ผิดโดยตั้งใจ (คลิก submit)
+4. สังเกตว่าโจทย์ CAPTCHA เปลี่ยนไหม
+5. ลอง submit ด้วย CAPTCHA ถูกต้อง (ที่อ่านจาก hidden input ก่อนหน้า)","หลังตอบ CAPTCHA ผิด ระบบควร generate โจทย์ใหม่","โจทย์ CAPTCHA เดิมยังแสดงอยู่ ไม่มีการ generate ใหม่
+ทำให้ไม่ต้อง refresh CAPTCHA ก็ลองใหม่ได้","app.js: เมื่อ CAPTCHA ผิด จะแสดง error แต่ไม่เรียก Captcha.generate() ใหม่
+BUG-002 ซ้ำเติมทำให้อ่าน answer ได้ก่อน","Chrome 120","QA-01",2026-02-28,"REG-033, REG-051, SEC-007","Fix: เรียก Captcha.generate() และ update DOM ทุกครั้งหลังตอบผิด"
+BUG-008,Login Attempt Counter Not Reset After Successful Login,Login,P2-High,P2,Open,"1. Login ด้วย account: test@test.com
+2. พิมพ์ password ผิด 3 ครั้ง
+3. Login สำเร็จด้วย password ถูกต้อง (attempt ยังไม่ครบ 5)
+4. Logout
+5. ดู localStorage key: secureapp_attempts
+6. ตรวจสอบว่า count ถูก reset หรือไม่","หลัง login สำเร็จ attempt counter ควร reset เป็น 0","secureapp_attempts ยังมีค่า {test@test.com: 3} อยู่
+ถ้าพิมพ์ผิดอีก 2 ครั้ง จะถูก lock ทันที (ไม่ใช่ 5 ครั้งใหม่)","app.js: Auth.login() ไม่เรียก Auth.resetAttempts()
+resetAttempts() มีนิยามแต่ไม่ถูก call","Chrome 120","QA-01",2026-02-28,"LOG-014, SEC-003","Fix: เพิ่ม Auth.resetAttempts(email) หลัง login สำเร็จใน Auth.login()"
+BUG-009,No Rate Limiting on User Registration,Registration,P2-High,P3,Open,"1. เปิด register.html
+2. สมัครสมาชิกสำเร็จ
+3. ลองสมัครอีก 10+ ครั้งใน 1 นาทีด้วย email/username ต่างกัน
+4. ตรวจสอบว่าระบบ block หรือไม่","ระบบควรจำกัดการสมัครสมาชิกจาก session/IP เดียวกัน (เช่น 3 ครั้ง/ชั่วโมง)","สามารถสมัครสมาชิกได้ไม่จำกัดครั้ง","ไม่มี rate limiting mechanism ใน Registration
+ไม่มีการตรวจจาก IP หรือ fingerprint","Chrome 120","QA-01",2026-02-28,"SEC-009","Fix: เพิ่ม registration rate limiting ใน sessionStorage/localStorage ตาม timestamp"
+BUG-010,Phone Number Field Accepts Alphabetic Characters,Registration,P2-High,P3,Open,"1. เปิด register.html
+2. กรอก Phone: abcdefghi
+3. กรอก field อื่นถูกต้อง
+4. คลิกสมัครสมาชิก","แสดง error: เบอร์โทรศัพท์ไม่ถูกต้อง (ต้องเป็นตัวเลข)","สมัครสำเร็จ phone: abcdefghi ถูกเก็บในระบบ","app.js Validate.phone():
+return phone.replace(/[\s\-()]/g, '').length >= 9;
+ตรวจแค่ความยาว ไม่ตรวจว่าเป็นตัวเลข
+'abcdefghi' มีความยาว 9 = pass","Chrome 120","QA-01",2026-02-28,"REG-035","Fix: เปลี่ยนเป็น /^\+?[\d\s\-()]{9,15}$/.test(phone)"
+BUG-011,Error Message Not Cleared When User Starts Typing,Login,P3-Medium,P3,Open,"1. เปิด index.html
+2. Submit ฟอร์มเปล่า (เห็น error message)
+3. เริ่มพิมพ์ใน email field
+4. ดูว่า error message หายหรือไม่","Error message ควรหาย (หรือ update) เมื่อ user เริ่มพิมพ์ในฟอร์ม","Error message ยังแสดงอยู่จนกว่าจะ submit ใหม่
+UX ไม่ดี - user เห็น error ขณะพิมพ์","ไม่มี input event listener ที่ clearError()","Chrome 120","QA-01",2026-02-28,"LOG-028","Fix: เพิ่ม input event listener บนทุก field เพื่อ clear error เมื่อ user เริ่มพิมพ์"
+BUG-012,Password Strength Meter Not Visible During Fast Typing,Registration,P3-Medium,P4,Open,"1. เปิด register.html
+2. พิมพ์ password เร็วมาก (paste password ยาว)
+3. ดู strength bar","Strength bar update ทันทีเมื่อ input เปลี่ยน","Strength bar อาจแสดงไม่ทัน หรือแสดงค่าเก่าชั่วขณะ
+(race condition กับ CSS transition)","CSS transition 0.3s บน strength bar อาจทำให้ visual lag","Chrome 120","QA-01",2026-02-28,"REG-043, REG-044","Minor UI issue - transition duration อาจยาวเกินไปสำหรับ real-time feedback"
+BUG-013,Double Form Submission Possible on Registration,Registration,P2-High,P2,Open,"1. เปิด register.html
+2. กรอกข้อมูลถูกต้องทุก field
+3. Double-click ปุ่ม สมัครสมาชิก อย่างรวดเร็ว
+4. ตรวจสอบ localStorage ว่า user ถูกสร้างกี่ครั้ง","ควรมีการป้องกัน double submission","ในบางกรณีปุ่ม submit ไม่มี debounce - อาจ trigger submit สองครั้ง
+(ขึ้นอยู่กับความเร็วของการ click)","ไม่มี debounce หรือ disabled button หลัง submit ครั้งแรก","Chrome 120","QA-01",2026-02-28,"REG-049","Fix: disabled ปุ่มหลัง submit ครั้งแรก หรือใช้ debounce 500ms"
+BUG-014,New Password Accepted Even If Same as Current Password,Profile,P3-Medium,P3,Open,"1. Login สำเร็จ
+2. ไปหน้า profile.html
+3. กรอก Current Password: Test@1234
+4. กรอก New Password: Test@1234 (เหมือนกัน)
+5. กรอก Confirm: Test@1234
+6. คลิกเปลี่ยนรหัสผ่าน","ระบบควรแสดง warning: รหัสผ่านใหม่ต้องไม่เหมือนรหัสผ่านเดิม","ระบบเปลี่ยนรหัสผ่านสำเร็จ (แม้รหัสเหมือนเดิม)
+ไม่มี validation ตรวจ new == current","app.js initProfilePage():
+ไม่มีการเปรียบเทียบ newPw กับ user.password ก่อน save","Chrome 120","QA-01",2026-02-28,"PROF-011","Fix: เพิ่ม if (newPw === current) { showAlert(msg, 'warning', 'รหัสผ่านใหม่ต้องไม่เหมือนเดิม'); return; }"
+BUG-015,No Validation: Password Same as Username,Registration,P3-Medium,P3,Open,"1. เปิด register.html
+2. กรอก Username: mypassword
+3. กรอก Password: Mypassword@1 (similar to username)
+4. คลิกสมัครสมาชิก","ระบบควรแจ้ง warning เมื่อ password มีความคล้ายกับ username สูง","สมัครสำเร็จโดยไม่มี warning","PasswordUtils ไม่มีการตรวจ similarity กับ username","Chrome 120","QA-01",2026-02-28,"REG-053","Fix: เพิ่มการตรวจว่า password ไม่ contain username (case-insensitive)"
+BUG-016,Login Attempt Counter Shows Wrong Remaining Attempts Count,Login,P3-Medium,P3,Open,"1. เปิด index.html
+2. กรอก email: test@test.com, password: wrong
+3. Submit และดู 'attempts info'
+4. ดูว่า message ถูกต้องไหม","แสดง: ความพยายามที่ล้มเหลว: 1/5 — เหลืออีก 4 ครั้ง","Message แสดงถูกต้อง แต่ถ้า reload หน้าและลองใหม่ counter จะยังอยู่
+UI ไม่แสดง counter ที่ยังค้างอยู่ตอน load page","ไม่มีการ load attempt count มาแสดงตอน page load
+แสดงเฉพาะหลัง submit ล้มเหลว","Chrome 120","QA-01",2026-02-28,"LOG-009, LOG-010","Fix: โหลด attempt count ตอน page init และแสดงถ้า > 0"
+BUG-017,CAPTCHA Can Be Pre-Solved Before Filling Form,Registration,P2-High,P2,Open,"1. เปิด register.html
+2. อ่านคำตอบจาก DevTools #captcha-answer
+3. เติม CAPTCHA input ด้วยคำตอบที่ถูกต้อง
+4. กรอก field อื่นๆ ทีหลัง
+5. Submit","CAPTCHA ควรป้องกัน automated bot registration ได้อย่างมีประสิทธิภาพ","เนื่องจาก answer อยู่ใน DOM (BUG-002) bot สามารถอ่าน answer และกรอกทันที
+ทำให้ CAPTCHA ไม่มีประสิทธิภาพ","ปัญหาจาก BUG-002 ส่งผลต่อ security ของ CAPTCHA ทั้งหมด","Chrome 120","QA-01",2026-02-28,"REG-050, SEC-001","Related to BUG-002 - Fix BUG-002 จะแก้ BUG-017 ด้วย"
+BUG-018,No Feedback on Password Toggle When Field is Empty,Registration,P4-Low,P4,Open,"1. เปิด register.html
+2. ไม่กรอกรหัสผ่าน
+3. คลิกปุ่ม toggle 👁","ปุ่ม toggle ไม่ควร active หรือควรให้ feedback ว่า field ว่าง","ปุ่ม toggle เปลี่ยน icon และ input type แม้ field จะว่าง
+Minor UX issue","ไม่มีการตรวจว่า field มีค่าก่อน toggle","Chrome 120","QA-01",2026-02-28,"REG-045","Low priority - cosmetic UX issue"

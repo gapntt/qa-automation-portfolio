@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureApp - หน้าแรก</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="main navigation">
+    <a href="home.html" class="navbar-brand" data-testid="nav-brand">
+      🔒 SecureApp
+    </a>
+    <div class="navbar-nav">
+      <span id="nav-username" style="color:rgba(255,255,255,0.85); font-size:14px; margin-right:8px;" data-testid="nav-username"></span>
+      <a href="profile.html" data-testid="nav-profile">ข้อมูลส่วนตัว</a>
+      <button class="btn-logout" data-testid="btn-logout">ออกจากระบบ</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Welcome Card -->
+    <div class="welcome-card" data-testid="welcome-card">
+      <h2 id="welcome-username" data-testid="welcome-message"></h2>
+      <!-- BUG-004: welcome-username uses innerHTML in JS (XSS vulnerability) -->
+      <p>คุณเข้าสู่ระบบสำเร็จแล้ว สมาชิกตั้งแต่: <strong id="member-since" data-testid="member-since"></strong></p>
+      <p style="margin-top:8px; color:#5f6368; font-size:13px;">
+        🔐 SecureApp ปกป้องข้อมูลของคุณด้วยมาตรฐานความปลอดภัยสูง
+      </p>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="menu-grid">
+      <a href="profile.html" class="menu-card" data-testid="menu-profile">
+        <div class="icon">👤</div>
+        <h3>ข้อมูลส่วนตัว</h3>
+        <p>ดูและแก้ไขข้อมูลส่วนตัวของคุณ</p>
+      </a>
+
+      <div class="menu-card" data-testid="menu-security" style="cursor:default; opacity:0.6;">
+        <div class="icon">🛡️</div>
+        <h3>ความปลอดภัย</h3>
+        <p>จัดการรหัสผ่านและการยืนยันตัวตน</p>
+      </div>
+
+      <div class="menu-card" data-testid="menu-activity" style="cursor:default; opacity:0.6;">
+        <div class="icon">📊</div>
+        <h3>ประวัติการใช้งาน</h3>
+        <p>ดูประวัติการเข้าสู่ระบบล่าสุด</p>
+      </div>
+
+      <div class="menu-card" data-testid="menu-settings" style="cursor:default; opacity:0.6;">
+        <div class="icon">⚙️</div>
+        <h3>ตั้งค่า</h3>
+        <p>ปรับแต่งการตั้งค่าบัญชีของคุณ</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>initHomePage();</script>
+</body>
+</html>

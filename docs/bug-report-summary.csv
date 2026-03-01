@@ -1,0 +1,162 @@
+Bug_ID,Title,Module,Severity,Priority,Status,Steps_to_Reproduce,Expected_Result,Actual_Result,Root_Cause,Fix_Suggestion,Affected_TC
+BUG-001,ระบบแสดง Error Message ต่างกันทำให้สามารถ Enumerate อีเมลผู้ใช้ได้,Login,P1-Critical,P1,Open,"1. เปิด index.html
+2. Login ด้วย email ที่ไม่มีในระบบ: ghost@notexist.com / anypass123
+3. สังเกต error message และจด
+4. Login ด้วย email ที่มีแต่ password ผิด: realuser@test.com / wrongpass
+5. สังเกต error message และจด
+6. เปรียบเทียบ message ทั้งสอง","Error message ควรเหมือนกันทั้งสองกรณี
+ตัวอย่าง: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'
+เพื่อไม่ให้ attacker รู้ว่า email มีในระบบหรือไม่","กรณี email ไม่มี: แสดง 'ไม่พบบัญชีที่ใช้อีเมลนี้'
+กรณี password ผิด: แสดง 'รหัสผ่านไม่ถูกต้อง'
+Message ต่างกัน ทำให้ attacker สามารถ enumerate ได้ว่า email ไหนมีในระบบ",app.js Auth.login() return error message คนละ string สำหรับสองกรณี,ใช้ generic message เดียวกัน เช่น 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' ทั้งสองกรณี,"LOG-007, LOG-008, SEC-010"
+BUG-002,คำตอบ CAPTCHA ถูกเปิดเผยใน Hidden DOM Element,Registration,P1-Critical,P1,Open,"1. เปิด register.html
+2. กด F12 เปิด DevTools > Elements
+3. ค้นหา element id='captcha-answer'
+4. ดูค่า value attribute
+5. นำค่านั้นไปกรอกใน CAPTCHA input
+6. กรอก field อื่นครบ แล้วกดสมัคร","CAPTCHA answer ต้องไม่สามารถอ่านได้จาก client-side
+การ validate ต้องเกิดขึ้น server-side เท่านั้น","พบ <input type='hidden' id='captcha-answer' value='15'> ใน DOM
+สามารถอ่านคำตอบได้โดยตรงจาก DevTools
+Bot สามารถ bypass CAPTCHA ได้ทันทีโดยอ่านค่าจาก DOM","app.js: captchaAnswerHidden.value = captchaData.answer
+เก็บ answer ไว้ใน hidden input ของ HTML","validate CAPTCHA server-side เท่านั้น อย่าเก็บ answer ใน client DOM","REG-050, SEC-001, BUG-017"
+BUG-003,Session Token ของ Remember Me ไม่มีวันหมดอายุ,Login,P1-Critical,P2,Open,"1. เปิด index.html และ Login ด้วยข้อมูลถูกต้อง
+2. ติ๊ก checkbox 'จดจำการเข้าสู่ระบบ' ก่อน Login
+3. กด F12 > Application > Local Storage
+4. คลิก key: secureapp_session
+5. ตรวจสอบว่ามี field expiresAt หรือ ttl หรือไม่","Session ที่มี Remember Me ควรมี expiry timestamp
+ตัวอย่าง: expiresAt = วันนี้ + 30 วัน
+ระบบควรตรวจ expiry ทุกครั้งที่เข้าหน้า protected","localStorage secureapp_session มีแค่:
+{userId, username, email, createdAt, remember: true}
+ไม่มี expiresAt — session อยู่ได้ตลอดกาล ไม่มีวันหมดอายุ","app.js Auth.createSession() ไม่สร้าง expiresAt แม้ remember=true
+Auth.requireAuth() ไม่มีการตรวจ expiry","เพิ่ม expiresAt = Date.now() + (remember ? 30days : 24hours) และตรวจใน requireAuth()","LOG-019, SEC-002"
+BUG-004,ช่องโหว่ Stored XSS บนหน้า Home ผ่านการใช้ innerHTML แสดงข้อความต้อนรับ,Home Page,P1-Critical,P1,Open,"1. เปิด register.html
+2. กรอก Full Name: <img src=x onerror=alert('XSS-BUG004')>
+3. กรอก field อื่นครบและกดสมัคร
+4. Login ด้วย account ที่สมัครไป
+5. ดูหน้า home.html
+6. สังเกตว่ามี alert popup ขึ้นหรือไม่","Welcome message แสดง username หรือชื่อเป็น plain text
+ไม่มีการ execute HTML หรือ JavaScript ใดๆ","alert('XSS-BUG004') popup ขึ้นมาทันทีที่เปิดหน้า home.html
+XSS payload ที่เก็บใน localStorage ถูก execute ผ่าน innerHTML","app.js initHomePage():
+welcomeEl.innerHTML = ยินดีต้อนรับ ${user.username}!
+ใช้ innerHTML แทน textContent ทำให้ HTML ถูก render และ execute","เปลี่ยน innerHTML เป็น textContent หรือ sanitize ด้วย DOMPurify ก่อน render","REG-038, REG-054, HOME-003, SEC-004"
+BUG-005,Password Strength Meter แสดงผลผิดพลาด โดยให้คะแนนรหัสผ่านที่พบบ่อยว่าแข็งแกร่งมาก,Registration,P2-High,P2,Open,"1. เปิด register.html
+2. คลิกที่ช่อง Password
+3. พิมพ์: Password1!
+4. ดู strength bar และ label ใต้ช่อง","Password1! เป็น common password ที่พบใน breach databases
+ควรแสดง strength เป็น Weak หรือ Medium พร้อม warning","Strength bar แสดง 100% สีเขียว
+Label แสดง 'แข็งแกร่งมาก'
+ทั้งที่ Password1! ติด top breach password list","app.js PasswordUtils.getStrength() ตรวจแค่:
+- ความยาว >= 8
+- มี uppercase / lowercase / number / special char
+ไม่มี common password dictionary check","เพิ่ม common password list เช่น top-1000-passwords.txt หรือ integrate HaveIBeenPwned API","REG-043, SEC-005"
+BUG-006,ระบบ Login เปรียบเทียบ Email แบบ Case-Sensitive ทำให้ Login ด้วยตัวพิมพ์ใหญ่ไม่ได้,Login,P2-High,P2,Open,"1. เปิด register.html และสมัครด้วย email: user@test.com
+2. Logout ออก
+3. เปิด index.html
+4. กรอก Email: USER@TEST.COM (ตัวพิมพ์ใหญ่ทั้งหมด)
+5. กรอก Password ถูกต้อง
+6. คลิก Login","Login สำเร็จ เพราะ email ไม่ควร case-sensitive ตามมาตรฐาน RFC 5321
+USER@TEST.COM และ user@test.com ควรเป็น email เดียวกัน","Login ล้มเหลว
+แสดง error: 'ไม่พบบัญชีที่ใช้อีเมลนี้'
+ทั้งที่ email มีอยู่จริงในระบบ","app.js Auth.login():
+users.find(u => u.email === email)
+ใช้ === ซึ่งเป็น case-sensitive comparison","เปลี่ยนเป็น u.email.toLowerCase() === email.toLowerCase() ทั้งใน login และ register duplicate check","LOG-017, SEC-006"
+BUG-007,CAPTCHA ไม่ถูก Generate ใหม่หลังตอบผิด ทำให้เกิด Replay Attack ได้,Registration,P2-High,P2,Open,"1. เปิด register.html
+2. เปิด DevTools > Elements > ค้นหา #captcha-answer และจด value
+3. กรอก field ทั้งหมดครบ แต่กรอก CAPTCHA ผิดตั้งใจ (เช่น 9999)
+4. คลิกสมัครสมาชิก
+5. สังเกตว่าโจทย์ CAPTCHA เปลี่ยนไหม
+6. ลองกรอก CAPTCHA ด้วยคำตอบที่จดไว้ตั้งแต่ต้น","หลังตอบ CAPTCHA ผิด ระบบต้อง generate โจทย์ใหม่
+ป้องกัน replay attack ที่ใช้คำตอบเดิมซ้ำ","โจทย์ CAPTCHA เดิมยังแสดงอยู่ ไม่มีการ generate ใหม่
+สามารถใช้คำตอบที่อ่านจาก DOM ก่อนหน้าได้เลย","app.js: เมื่อ CAPTCHA ผิด แสดง error แต่ไม่เรียก Captcha.generate() ใหม่
+ปัญหาซ้ำเติมจาก BUG-002 ที่ answer อ่านได้จาก DOM","เรียก Captcha.generate() และ update DOM ทุกครั้งหลังตอบผิด","REG-033, REG-051, SEC-007"
+BUG-008,ตัวนับจำนวนครั้งที่ Login ผิดพลาดไม่ถูก Reset หลัง Login สำเร็จ,Login,P2-High,P2,Open,"1. เปิด index.html
+2. Login ด้วย email ที่มีในระบบแต่ password ผิด 3 ครั้ง
+3. Login ด้วย password ถูกต้อง (ครั้งที่ 4 — สำเร็จ)
+4. Logout
+5. เปิด DevTools > Application > Local Storage
+6. ดู key: secureapp_attempts
+7. ตรวจสอบว่า count ถูก reset เป็น 0 หรือไม่","หลัง login สำเร็จ attempt counter ต้อง reset เป็น 0
+user ควรได้รับสิทธิ์ 5 ครั้งใหม่","secureapp_attempts ยังมีค่า {email: 3}
+พิมพ์ password ผิดอีกแค่ 2 ครั้งก็ถูก lock
+แทนที่จะได้ 5 ครั้งใหม่","app.js Auth.login() ไม่เรียก Auth.resetAttempts()
+ฟังก์ชัน resetAttempts() มีนิยามอยู่แต่ไม่ถูก call ที่ไหนเลย","เพิ่ม Auth.resetAttempts(email) ใน Auth.login() หลังจาก login สำเร็จ","LOG-014, SEC-003"
+BUG-009,ไม่มีการจำกัดจำนวนครั้ง (Rate Limiting) สำหรับการสมัครสมาชิก,Registration,P2-High,P3,Open,"1. เปิด register.html
+2. สมัครสมาชิกสำเร็จ (ครั้งที่ 1)
+3. สมัครซ้ำด้วย email/username ใหม่ทุกครั้ง ทำซ้ำ 10+ ครั้ง
+4. ตรวจสอบว่าระบบ block หรือแสดง warning หรือไม่","ระบบควรจำกัดการสมัครสมาชิกจาก session เดียวกัน
+เช่น ไม่เกิน 3 ครั้งต่อชั่วโมง","สมัครสมาชิกได้ไม่จำกัดครั้ง ไม่มีการ block
+ระบบไม่มีการตรวจจาก IP หรือ session fingerprint","ไม่มี rate limiting mechanism ใดใน registration flow","เพิ่ม rate limiting โดยเก็บ timestamp การสมัครใน sessionStorage และ block ถ้าเกิน limit","SEC-009"
+BUG-010,ช่องเบอร์โทรศัพท์ยอมรับตัวอักษรภาษาอังกฤษแทนที่จะเป็นตัวเลขเท่านั้น,Registration,P2-High,P3,Open,"1. เปิด register.html
+2. กรอก Username: validuser
+3. กรอก Email: valid@example.com
+4. กรอก Full Name: Valid User
+5. กรอก Phone: abcdefghi (ตัวอักษรล้วน 9 ตัว)
+6. กรอก Password และ Confirm ถูกต้อง
+7. กรอก CAPTCHA ถูกต้อง ติ๊ก Terms
+8. คลิกสมัครสมาชิก","แสดง error: เบอร์โทรศัพท์ไม่ถูกต้อง
+ต้องกรอกเป็นตัวเลขเท่านั้น","สมัครสมาชิกสำเร็จ
+phone: 'abcdefghi' ถูกเก็บลง localStorage
+ไม่มี error message แสดง","app.js Validate.phone():
+return phone.replace(/[\\s\\-()]/g, '').length >= 9;
+ตรวจแค่ความยาว ไม่ตรวจว่าเป็นตัวเลข
+'abcdefghi' มี 9 ตัว = ผ่าน","เปลี่ยน validation เป็น /^\\+?[\\d\\s\\-()]{9,15}$/.test(phone)","REG-035"
+BUG-011,Error Message ไม่หายเมื่อผู้ใช้เริ่มพิมพ์แก้ไขข้อมูล,Login,P3-Medium,P3,Open,"1. เปิด index.html
+2. คลิก Login โดยไม่กรอกข้อมูล (เห็น error message)
+3. เริ่มพิมพ์ในช่อง email
+4. สังเกตว่า error message หายหรือไม่","Error message ควรหายทันทีที่ user เริ่มพิมพ์ในช่อง
+เพื่อ UX ที่ดีและไม่สร้างความสับสน","Error message ยังแสดงอยู่ขณะ user พิมพ์
+หายไปก็ต่อเมื่อ submit ใหม่เท่านั้น
+UX ไม่ดี — user เห็น error ทั้งที่กำลังแก้ไขอยู่","ไม่มี input event listener ที่เรียก clearError()
+error จะ clear เฉพาะตอน submit ใหม่เท่านั้น","เพิ่ม input event listener บนทุก field เพื่อเรียก clearError() เมื่อ user เริ่มพิมพ์","LOG-028"
+BUG-012,Password Strength Meter แสดงผลล่าช้าเมื่อพิมพ์หรือ Paste รหัสผ่านอย่างรวดเร็ว,Registration,P3-Medium,P4,Open,"1. เปิด register.html
+2. คลิกที่ช่อง Password
+3. Paste password ยาวๆ อย่างรวดเร็ว
+4. ดู strength bar ขณะ paste","Strength bar อัปเดตทันทีเมื่อ input เปลี่ยน
+ไม่มี visual delay","Strength bar อาจแสดงค่าเก่าชั่วขณะก่อนอัปเดต
+เนื่องจาก CSS transition animation 0.3s","CSS transition: width 0.3s บน .strength-bar
+ทำให้การเปลี่ยนจาก 0% เป็น 100% มี delay","ลด transition duration เป็น 0.1s หรือ disable transition สำหรับ real-time feedback","REG-043, REG-044"
+BUG-013,สามารถกดปุ่มสมัครสมาชิกซ้ำสองครั้งได้ เนื่องจากไม่มีการป้องกัน Double Submission,Registration,P2-High,P2,Open,"1. เปิด register.html
+2. กรอกข้อมูลถูกต้องทุก field
+3. Double-click ปุ่ม 'สมัครสมาชิก' อย่างรวดเร็ว
+4. ตรวจสอบ localStorage > secureapp_users ว่ามี user ซ้ำหรือไม่","ควรมีการป้องกัน double submission
+สมัครได้เพียงครั้งเดียวต่อ 1 action","ในบางกรณีที่ double-click เร็วมาก form อาจถูก submit 2 ครั้ง
+ปุ่มไม่ถูก disable หลัง submit ครั้งแรก","ไม่มี debounce และไม่มีการ disable ปุ่มหลัง click ครั้งแรก","Disable ปุ่มทันทีหลัง submit ครั้งแรก หรือใช้ debounce 500ms","REG-049"
+BUG-014,ระบบยอมรับรหัสผ่านใหม่ที่เหมือนกับรหัสผ่านปัจจุบันโดยไม่แจ้งเตือน,Profile,P3-Medium,P3,Open,"1. Login สำเร็จ และไปหน้า profile.html
+2. กรอก Current Password: Test@1234
+3. กรอก New Password: Test@1234 (เหมือนกัน)
+4. กรอก Confirm New Password: Test@1234
+5. คลิก 'เปลี่ยนรหัสผ่าน'","ระบบควรแสดง warning:
+'รหัสผ่านใหม่ต้องไม่เหมือนรหัสผ่านปัจจุบัน'
+และไม่บันทึกการเปลี่ยนแปลง","ระบบเปลี่ยนรหัสผ่านสำเร็จ แม้รหัสผ่านใหม่เหมือนเดิมทุกตัวอักษร
+แสดง success message ซึ่งทำให้ user สับสน","app.js initProfilePage():
+ไม่มีการเปรียบเทียบ newPw กับ current user.password ก่อน save","เพิ่ม: if (newPw === current) { แสดง warning 'รหัสผ่านใหม่ต้องไม่เหมือนเดิม' return; }","PROF-011"
+BUG-015,ไม่มีการตรวจสอบเมื่อรหัสผ่านมีชื่อผู้ใช้ (Username) อยู่ภายใน,Registration,P3-Medium,P3,Open,"1. เปิด register.html
+2. กรอก Username: mypassword
+3. กรอก Password: Mypassword@1 (มี username อยู่ใน password)
+4. กรอกข้อมูลอื่นครบ
+5. คลิกสมัครสมาชิก","ระบบควรแจ้ง warning เมื่อ password มีความคล้ายกับ username
+เพื่อความปลอดภัยที่ดีขึ้น","สมัครสมาชิกสำเร็จโดยไม่มี warning ใดๆ
+password ที่มี username อยู่ข้างในยังถูกยอมรับ","PasswordUtils.policyErrors() ไม่มีการตรวจ similarity กับ username","เพิ่มการตรวจว่า password.toLowerCase() ไม่ contains username.toLowerCase()","REG-053"
+BUG-016,จำนวนครั้งที่ Login ผิดพลาดค้างอยู่ไม่ถูกแสดงเมื่อโหลดหน้าใหม่,Login,P3-Medium,P3,Open,"1. Login ด้วย email ถูก/password ผิด 2 ครั้ง (เห็น counter แสดง)
+2. Refresh หน้า (F5)
+3. ดูว่า counter แสดงหรือไม่ก่อน submit ใหม่","เมื่อ load หน้า login ระบบควรตรวจสอบ attempt count ที่มีอยู่
+และแสดง warning ถ้ามี failed attempts ค้างอยู่","หลัง refresh counter ไม่แสดง
+user ไม่รู้ว่ายังมี 3 failed attempts ค้างอยู่
+counter จะแสดงอีกครั้งก็ต่อเมื่อ submit ล้มเหลวอีกครั้ง","initLoginPage() ไม่มีการโหลด attempt count จาก localStorage เมื่อ page load","เพิ่มการตรวจ attempt count ตอน page init และแสดง attemptsInfo ถ้า count > 0","LOG-009, LOG-010"
+BUG-017,สามารถ Bypass CAPTCHA ได้โดยอ่านคำตอบจาก DOM ก่อนกรอกฟอร์ม,Registration,P2-High,P2,Open,"1. เปิด register.html (ยังไม่กรอกอะไร)
+2. เปิด DevTools > Elements > ค้นหา #captcha-answer
+3. อ่านและจด value (เช่น 7)
+4. กรอก CAPTCHA input ด้วยคำตอบที่ได้จาก DOM
+5. กรอก field อื่นๆ ทีหลัง
+6. คลิกสมัครสมาชิก","CAPTCHA ควรป้องกัน automated bot registration ได้
+Bot ไม่ควรสามารถอ่านคำตอบจาก DOM ได้","Bot สามารถ:
+1. อ่าน answer จาก #captcha-answer ทันทีที่ page load
+2. กรอกคำตอบที่ถูกต้องโดยไม่ต้องอ่านโจทย์
+3. Automate registration ได้ทั้งหมด","Root cause เดียวกับ BUG-002: answer ถูกเก็บใน hidden DOM input
+ทำให้ CAPTCHA ไม่มีประโยชน์ด้านความปลอดภัยเลย","Fix BUG-002 ก่อน: validate server-side และไม่เก็บ answer ใน DOM","REG-050, SEC-001"
+BUG-018,ปุ่ม Toggle แสดง/ซ่อนรหัสผ่านทำงานได้แม้ช่องรหัสผ่านจะว่างเปล่า,Registration,P4-Low,P4,Open,"1. เปิด register.html
+2. ไม่กรอกอะไรในช่อง Password
+3. คลิกปุ่ม toggle 👁","ปุ่ม toggle ควร disable หรือไม่ตอบสนองเมื่อ field ว่าง
+หรืออย่างน้อยไม่เปลี่ยน icon","ปุ่ม toggle เปลี่ยน icon จาก 👁 เป็น 🙈
+และ input type เปลี่ยนจาก password เป็น text
+แม้จะไม่มีข้อมูลใน field","toggle-password click handler ไม่ตรวจว่า field มีค่าก่อน toggle","เพิ่มการตรวจ: if (!input.value) return; ก่อน toggle","REG-045"

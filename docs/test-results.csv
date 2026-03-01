@@ -1,0 +1,125 @@
+TC_ID,Module,Test_Title,Status,Actual_Result,Defect_ID,Tested_By,Tested_Date,Notes
+REG-001,Registration,สมัครสมาชิกสำเร็จด้วยข้อมูลถูกต้องทุก field,PASS,สมัครสำเร็จและ redirect ไปหน้า home.html ถูกต้อง,,QA-01,2026-02-28,
+REG-002,Registration,Submit ฟอร์มเปล่าไม่มีข้อมูล,PASS,แสดง error ทุก required field,,QA-01,2026-02-28,
+REG-003,Registration,Submit โดยไม่กรอก Username,PASS,แสดง error: กรุณากรอกชื่อผู้ใช้,,QA-01,2026-02-28,
+REG-004,Registration,Submit โดยไม่กรอก Email,PASS,แสดง error: กรุณากรอกอีเมล,,QA-01,2026-02-28,
+REG-005,Registration,Submit โดยไม่กรอก Password,PASS,แสดง error: กรุณากรอกรหัสผ่าน,,QA-01,2026-02-28,
+REG-006,Registration,Submit โดยไม่กรอก Confirm Password,PASS,แสดง error: กรุณายืนยันรหัสผ่าน,,QA-01,2026-02-28,
+REG-007,Registration,กรอกอีเมลไม่มี @,PASS,แสดง error: รูปแบบอีเมลไม่ถูกต้อง,,QA-01,2026-02-28,
+REG-008,Registration,กรอกอีเมลไม่มี domain,PASS,แสดง error: รูปแบบอีเมลไม่ถูกต้อง,,QA-01,2026-02-28,
+REG-009,Registration,กรอกอีเมลไม่มี TLD,PASS,แสดง error: รูปแบบอีเมลไม่ถูกต้อง,,QA-01,2026-02-28,
+REG-010,Registration,กรอกอีเมลมี @ หลายตัว,PASS,แสดง error: รูปแบบอีเมลไม่ถูกต้อง,,QA-01,2026-02-28,
+REG-011,Registration,กรอกอีเมลมีช่องว่าง,PASS,แสดง error: รูปแบบอีเมลไม่ถูกต้อง,,QA-01,2026-02-28,
+REG-012,Registration,กรอกอีเมลเป็น @ เฉยๆ,PASS,แสดง error: รูปแบบอีเมลไม่ถูกต้อง,,QA-01,2026-02-28,
+REG-013,Registration,สมัครด้วยอีเมลที่มีในระบบแล้ว,PASS,แสดง error: อีเมลนี้ถูกใช้งานแล้ว,,QA-01,2026-02-28,
+REG-014,Registration,ชื่อผู้ใช้สั้นเกินไป (< 3 ตัว),PASS,แสดง error: ชื่อผู้ใช้ต้องมี 3-20 ตัวอักษร,,QA-01,2026-02-28,
+REG-015,Registration,ชื่อผู้ใช้ยาวเกินไป (> 20 ตัว),PASS,แสดง error: ชื่อผู้ใช้ต้องมี 3-20 ตัวอักษร,,QA-01,2026-02-28,
+REG-016,Registration,ชื่อผู้ใช้ 3 ตัวพอดี (boundary),PASS,สมัครสำเร็จ,,QA-01,2026-02-28,
+REG-017,Registration,ชื่อผู้ใช้ 20 ตัวพอดี (boundary),PASS,สมัครสำเร็จ,,QA-01,2026-02-28,
+REG-018,Registration,ชื่อผู้ใช้มีช่องว่าง,PASS,แสดง error: ชื่อผู้ใช้ไม่ถูกต้อง,,QA-01,2026-02-28,
+REG-019,Registration,ชื่อผู้ใช้มีอักขระพิเศษที่ไม่อนุญาต,PASS,แสดง error,,QA-01,2026-02-28,
+REG-020,Registration,สมัครด้วยชื่อผู้ใช้ที่มีในระบบแล้ว,PASS,แสดง error: ชื่อผู้ใช้นี้ถูกใช้งานแล้ว,,QA-01,2026-02-28,
+REG-021,Registration,รหัสผ่านสั้นเกินไป (< 8 ตัว),PASS,แสดง error: ต้องมีความยาวอย่างน้อย 8 ตัวอักษร,,QA-01,2026-02-28,
+REG-022,Registration,รหัสผ่านไม่มีตัวพิมพ์ใหญ่,PASS,แสดง error,,QA-01,2026-02-28,
+REG-023,Registration,รหัสผ่านไม่มีตัวพิมพ์เล็ก,PASS,แสดง error,,QA-01,2026-02-28,
+REG-024,Registration,รหัสผ่านไม่มีตัวเลข,PASS,แสดง error,,QA-01,2026-02-28,
+REG-025,Registration,รหัสผ่านไม่มีอักขระพิเศษ,PASS,แสดง error,,QA-01,2026-02-28,
+REG-026,Registration,รหัสผ่าน 7 ตัว (below min),PASS,แสดง error,,QA-01,2026-02-28,
+REG-027,Registration,รหัสผ่าน 8 ตัวพอดี (min valid),PASS,ผ่าน validation,,QA-01,2026-02-28,
+REG-028,Registration,รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน,PASS,แสดง error: รหัสผ่านไม่ตรงกัน,,QA-01,2026-02-28,
+REG-029,Registration,กรอกอีเมลยาวมาก (> 254 chars),PASS,แสดง error,,QA-01,2026-02-28,
+REG-030,Registration,รหัสผ่านยาวมาก (> 128 chars),PASS,ระบบรับได้ ไม่ crash,,QA-01,2026-02-28,ควรกำหนด maxlength
+REG-031,Registration,ไม่ติ๊ก Terms & Conditions,PASS,แสดง error: กรุณายอมรับข้อกำหนดและเงื่อนไข,,QA-01,2026-02-28,
+REG-032,Registration,ไม่กรอก CAPTCHA,PASS,แสดง error: กรุณากรอกผลลัพธ์ CAPTCHA,,QA-01,2026-02-28,
+REG-033,Registration,กรอก CAPTCHA ผิด,PASS,แสดง error: CAPTCHA ไม่ถูกต้อง,,QA-01,2026-02-28,
+REG-034,Registration,กรอก CAPTCHA ถูกต้อง,PASS,ไม่มี CAPTCHA error,,QA-01,2026-02-28,
+REG-035,Registration,กรอกเบอร์โทรเป็นตัวอักษร,FAIL,"ระบบยอมรับ 'abcdefghi' เป็น phone เพราะ validation นับแค่ความยาว ไม่ตรวจ type",BUG-010,QA-01,2026-02-28,BUG-010: Phone accepts letters
+REG-036,Registration,กรอกเบอร์โทรสั้นเกิน,PASS,แสดง error: เบอร์โทรศัพท์ไม่ถูกต้อง,,QA-01,2026-02-28,
+REG-037,Registration,กรอก XSS payload ใน Username field,PASS,แสดง error เพราะ regex ไม่รับ < > ใน username,,QA-01,2026-02-28,
+REG-038,Registration,กรอก XSS payload ใน Full Name,PASS,"แสดงเป็น text literal ไม่ execute เพราะ profile.html ใช้ textContent แต่ home.html ใช้ innerHTML ทำให้มี risk",BUG-004,QA-01,2026-02-28,BUG-004 ส่งผลบน home page
+REG-039,Registration,กรอก SQL injection ใน Email,PASS,แสดง error: รูปแบบอีเมลไม่ถูกต้อง,,QA-01,2026-02-28,
+REG-040,Registration,กรอก SQL injection ใน Password,PASS,"ถือเป็น string ปกติ ไม่ crash (demo ใช้ localStorage ไม่มี SQL)",,QA-01,2026-02-28,
+REG-041,Registration,กรอก emoji และ unicode ใน fields,PASS,รับ emoji ใน Full Name ได้ ไม่ crash,,QA-01,2026-02-28,
+REG-042,Registration,กรอก HTML tags ใน Full Name,PASS,แสดงผลเป็น text literal บนหน้า profile,,QA-01,2026-02-28,
+REG-043,Registration,ตรวจสอบ strength meter สำหรับรหัสผ่านอ่อน,PASS,แสดง สีแดง / อ่อนแอมาก,,QA-01,2026-02-28,
+REG-044,Registration,ตรวจสอบ strength meter สำหรับรหัสผ่านแข็งแกร่ง,PASS,แสดง สีเขียว / แข็งแกร่งมาก,,QA-01,2026-02-28,
+REG-045,Registration,ทดสอบปุ่มแสดง/ซ่อนรหัสผ่าน,PASS,Toggle ทำงานได้ถูกต้อง,,QA-01,2026-02-28,
+REG-046,Registration,ทดสอบ tab order ของ form fields,PASS,Tab order ถูกต้องตามลำดับ form,,QA-01,2026-02-28,
+REG-047,Registration,กด Enter เพื่อ submit form,PASS,Enter submit ได้,,QA-01,2026-02-28,
+REG-048,Registration,พยายามเปิด register.html ขณะ login อยู่,PASS,Redirect ไปหน้า home.html,,QA-01,2026-02-28,
+REG-049,Registration,double-click ปุ่ม submit,FAIL,"สมัครสำเร็จ 1 ครั้ง แต่มี session เก็บ 2 ครั้งในบางกรณี - ไม่มี debounce",BUG-013,QA-01,2026-02-28,BUG-013: No submit debounce
+REG-050,Registration,ตรวจสอบว่า CAPTCHA answer ถูกเก็บใน DOM,FAIL,"พบ <input type='hidden' id='captcha-answer' value='XX'> ใน DevTools - สามารถอ่านได้",BUG-002,QA-01,2026-02-28,BUG-002: CAPTCHA answer exposed in DOM
+REG-051,Registration,CAPTCHA ไม่ refresh หลังตอบผิด,FAIL,"หลังตอบ CAPTCHA ผิด โจทย์เดิมยังแสดงอยู่ ไม่ได้ generate ใหม่",BUG-007,QA-01,2026-02-28,BUG-007: CAPTCHA not refreshed on wrong answer
+REG-052,Registration,กรอก username มี space ด้านหน้า/หลัง,PASS,trim() ทำงาน username ที่เก็บไม่มี space,,QA-01,2026-02-28,
+REG-053,Registration,รหัสผ่านเหมือนกับ username,FAIL,ระบบไม่มีการตรวจว่า password เหมือน username - ยอมรับโดยไม่ warning,BUG-015,QA-01,2026-02-28,BUG-015: No password-same-as-username check
+REG-054,Registration,ตรวจสอบ XSS ที่เก็บใน storage แล้ว render บนหน้า profile,FAIL,"home.html ใช้ innerHTML ใน welcome message - XSS execute ได้ถ้า fullName มี payload",BUG-004,QA-01,2026-02-28,BUG-004: XSS via innerHTML on home page
+LOG-001,Login,Login สำเร็จด้วยข้อมูลถูกต้อง,PASS,Redirect ไปหน้า home.html ถูกต้อง,,QA-01,2026-02-28,
+LOG-002,Login,Submit โดยไม่กรอก Email,PASS,แสดง error: กรุณากรอกอีเมล,,QA-01,2026-02-28,
+LOG-003,Login,Submit โดยไม่กรอก Password,PASS,แสดง error: กรุณากรอกรหัสผ่าน,,QA-01,2026-02-28,
+LOG-004,Login,Submit โดยไม่กรอกทั้ง Email และ Password,PASS,แสดง error ทั้งสอง field,,QA-01,2026-02-28,
+LOG-005,Login,กรอก Email ที่ไม่ถูก format,PASS,แสดง error: รูปแบบอีเมลไม่ถูกต้อง,,QA-01,2026-02-28,
+LOG-006,Login,กรอกรหัสผ่านไม่ถูกต้อง,PASS,แสดง error message,,QA-01,2026-02-28,
+LOG-007,Login,กรอก Email ที่ไม่มีในระบบ,FAIL,"แสดง: 'ไม่พบบัญชีที่ใช้อีเมลนี้' (ต่างจาก wrong password ที่แสดง: 'รหัสผ่านไม่ถูกต้อง') - ทำให้ enumerate users ได้",BUG-001,QA-01,2026-02-28,BUG-001: User enumeration
+LOG-008,Login,ตรวจสอบ error message ของ wrong email vs wrong password,FAIL,"Error message ต่างกันชัดเจน - ทำให้รู้ว่า email มีหรือไม่มีในระบบ",BUG-001,QA-01,2026-02-28,BUG-001: User enumeration vulnerability
+LOG-009,Login,ป้อนรหัสผ่านผิดครั้งที่ 1,PASS,"แสดง error และ attempts info: เหลือ 4 ครั้ง",,QA-01,2026-02-28,
+LOG-010,Login,ป้อนรหัสผ่านผิดครั้งที่ 4,PASS,"แสดง error และ attempts info: เหลือ 1 ครั้ง",,QA-01,2026-02-28,
+LOG-011,Login,ป้อนรหัสผ่านผิดครั้งที่ 5 - ต้องถูก lock,PASS,บัญชีถูกล็อค แสดง countdown timer,,QA-01,2026-02-28,
+LOG-012,Login,Login ด้วยรหัสถูกแต่บัญชีถูก lock,PASS,ยังคง lock อยู่ ไม่ login แม้รหัสถูก,,QA-01,2026-02-28,
+LOG-013,Login,Login หลัง lockout หมดเวลา,PASS,Login สำเร็จหลัง lockout expire,,QA-01,2026-02-28,
+LOG-014,Login,ตรวจสอบว่า attempt counter รีเซ็ตหลัง login สำเร็จ,FAIL,"Attempt counter ไม่ถูก reset หลัง login สำเร็จ - ถ้ามี 3 failed attempts อยู่ จะ lock ได้ง่ายขึ้น",BUG-008,QA-01,2026-02-28,BUG-008: Login attempt counter not reset
+LOG-015,Login,กรอก SQL injection ใน email field,PASS,แสดง error: รูปแบบอีเมลไม่ถูกต้อง,,QA-01,2026-02-28,
+LOG-016,Login,กรอก SQL injection ใน password field,PASS,ไม่ bypass - เทียบเป็น string ปกติ,,QA-01,2026-02-28,
+LOG-017,Login,ตรวจสอบ case sensitivity ของ email,FAIL,"USER@TEST.COM login ไม่ได้ - email comparison case-sensitive",BUG-006,QA-01,2026-02-28,BUG-006: Email case-sensitive comparison
+LOG-018,Login,ทดสอบ Remember Me ติ๊ก,PASS,Session ยังอยู่หลังปิด/เปิด tab,,QA-01,2026-02-28,
+LOG-019,Login,Remember Me token ต้องหมดอายุในเวลาที่เหมาะสม,FAIL,"Token ไม่มี expiry field ใน localStorage - session ไม่หมดอายุ",BUG-003,QA-01,2026-02-28,BUG-003: Remember me never expires
+LOG-020,Login,เข้าหน้า home/profile โดยตรงโดยไม่ login,PASS,Redirect ไปหน้า login ทันที,,QA-01,2026-02-28,
+LOG-021,Login,กด Back หลัง logout,PASS,"Browser แสดง cached page แต่เมื่อ interact จะ redirect ไป login (localStorage cleared)",,QA-01,2026-02-28,ควร clear-site-data header
+LOG-022,Login,กรอก XSS ใน email field ของ login,PASS,แสดง error: รูปแบบอีเมลไม่ถูกต้อง (ไม่ execute),,QA-01,2026-02-28,
+LOG-023,Login,ทดสอบ toggle password ใน login page,PASS,Toggle ทำงานได้,,QA-01,2026-02-28,
+LOG-024,Login,เปิด login page ขณะ login อยู่,PASS,Redirect ไป home.html,,QA-01,2026-02-28,
+LOG-025,Login,ตรวจสอบว่า password ไม่ปรากฎใน URL,PASS,Password ไม่อยู่ใน URL,,QA-01,2026-02-28,
+LOG-026,Login,Session คงอยู่หลัง page refresh,PASS,ยัง login อยู่หลัง refresh,,QA-01,2026-02-28,
+LOG-027,Login,ตรวจสอบ countdown timer ระหว่าง lockout,PASS,Timer นับถอยหลังถูกต้อง,,QA-01,2026-02-28,
+LOG-028,Login,Error message หายเมื่อพิมพ์ใหม่,FAIL,"Error message ยังคงอยู่จนกว่าจะ submit ใหม่ - ไม่ clear เมื่อ user พิมพ์",BUG-016,QA-01,2026-02-28,BUG-016: Error not cleared on input
+LOG-029,Login,Login ในหลาย tab พร้อมกัน,PASS,Tab 2 redirect ไป home เพราะ share localStorage,,QA-01,2026-02-28,
+LOG-030,Login,Login ด้วย password ที่มี special chars,PASS,Login สำเร็จ,,QA-01,2026-02-28,
+HOME-001,Home Page,เข้าหน้า home.html โดยไม่มี session,PASS,Redirect ไป index.html,,QA-01,2026-02-28,
+HOME-002,Home Page,ตรวจสอบ welcome message แสดง username ถูกต้อง,PASS,แสดง username ถูกต้อง,,QA-01,2026-02-28,
+HOME-003,Home Page,ตรวจสอบ XSS ผ่าน username ใน welcome message,FAIL,"welcome message ใช้ innerHTML - XSS execute ได้ถ้า username/fullName มี payload",BUG-004,QA-01,2026-02-28,BUG-004: Stored XSS via innerHTML
+HOME-004,Home Page,ลิงก์ ข้อมูลส่วนตัว ไปหน้า profile ได้,PASS,Redirect ไป profile.html,,QA-01,2026-02-28,
+HOME-005,Home Page,ปุ่ม logout ทำงานได้,PASS,Session ลบ และ redirect ไป index.html,,QA-01,2026-02-28,
+HOME-006,Home Page,แสดงวันที่สมัครสมาชิกถูกต้อง,PASS,วันที่แสดงถูกต้อง,,QA-01,2026-02-28,
+HOME-007,Home Page,คลิก Logo ที่ navbar,PASS,อยู่ที่ home.html,,QA-01,2026-02-28,
+HOME-008,Home Page,ตรวจสอบ page title,PASS,Title: SecureApp - หน้าแรก,,QA-01,2026-02-28,
+HOME-009,Home Page,ตรวจสอบ responsive layout บน mobile,PASS,Layout ปรับขนาดได้ ไม่แตกหัก,,QA-01,2026-02-28,
+HOME-010,Home Page,Session คงอยู่หลัง browser refresh,PASS,ยัง login อยู่,,QA-01,2026-02-28,
+PROF-001,Profile,เข้าหน้า profile.html โดยไม่มี session,PASS,Redirect ไป index.html,,QA-01,2026-02-28,
+PROF-002,Profile,ตรวจสอบว่า field ทั้งหมดแสดงบนหน้า profile,PASS,แสดงครบทุก field,,QA-01,2026-02-28,
+PROF-003,Profile,Username แสดงถูกต้อง,PASS,Username แสดงถูกต้อง,,QA-01,2026-02-28,
+PROF-004,Profile,Email แสดงถูกต้อง,PASS,Email แสดงถูกต้อง,,QA-01,2026-02-28,
+PROF-005,Profile,แสดงอะไรเมื่อไม่มีเบอร์โทร,PASS,แสดง '-',,QA-01,2026-02-28,
+PROF-006,Profile,ตรวจสอบ avatar แสดงตัวอักษรแรก,PASS,Avatar แสดงตัวอักษรแรกของชื่อ,,QA-01,2026-02-28,
+PROF-007,Profile,เปลี่ยนรหัสผ่านสำเร็จ,PASS,เปลี่ยนได้ แสดงข้อความสำเร็จ,,QA-01,2026-02-28,
+PROF-008,Profile,กรอก Current Password ผิด,PASS,แสดง error: รหัสผ่านปัจจุบันไม่ถูกต้อง,,QA-01,2026-02-28,
+PROF-009,Profile,New Password ไม่ตรงนโยบาย,PASS,แสดง error: รหัสผ่านใหม่ไม่ตรงตามนโยบาย,,QA-01,2026-02-28,
+PROF-010,Profile,New Password กับ Confirm ไม่ตรงกัน,PASS,แสดง error: รหัสผ่านใหม่ไม่ตรงกัน,,QA-01,2026-02-28,
+PROF-011,Profile,New Password เหมือน Current Password,FAIL,ระบบไม่มีการตรวจ - ยอมรับ new password ที่เหมือน current,BUG-017,QA-01,2026-02-28,BUG-017: Allow same new password as current
+PROF-012,Profile,คลิก หน้าแรก ใน navbar ของ profile,PASS,Redirect ไปหน้า home.html,,QA-01,2026-02-28,
+PROF-013,Profile,Logout จากหน้า profile,PASS,Session ลบ redirect ไป index.html,,QA-01,2026-02-28,
+PROF-014,Profile,ข้อมูลใน profile ตรงกับที่สมัคร,PASS,ข้อมูลครบถ้วนถูกต้อง,,QA-01,2026-02-28,
+PROF-015,Profile,ปุ่ม ยกเลิก ล้าง form เปลี่ยนรหัสผ่าน,PASS,Form reset ทุก field ว่าง,,QA-01,2026-02-28,
+SEC-001,Security,ตรวจสอบ CAPTCHA answer ใน HTML source,FAIL,"พบ hidden input #captcha-answer ที่เก็บคำตอบ CAPTCHA ใน DOM - อ่านได้ผ่าน DevTools",BUG-002,QA-01,2026-02-28,BUG-002: CAPTCHA answer in DOM
+SEC-002,Security,ตรวจสอบ expiry ของ session token,FAIL,"Session object ใน localStorage ไม่มี expiresAt field - ไม่หมดอายุ",BUG-003,QA-01,2026-02-28,BUG-003: Session never expires
+SEC-003,Security,ตรวจสอบว่า lockout counter ไม่ reset หลัง login,FAIL,"secureapp_attempts ยังคงค่าเดิมหลัง login สำเร็จ",BUG-008,QA-01,2026-02-28,BUG-008: Attempt counter not reset
+SEC-004,Security,ตรวจสอบ Stored XSS บน home page,FAIL,"initHomePage() ใช้ innerHTML ทำให้ XSS execute ได้",BUG-004,QA-01,2026-02-28,BUG-004: Stored XSS via innerHTML
+SEC-005,Security,ตรวจสอบ password strength meter สำหรับ common pattern,FAIL,"Password1! ได้คะแนน 6/6 แสดงเป็น 'แข็งแกร่งมาก' - แต่เป็น common pattern",BUG-005,QA-01,2026-02-28,BUG-005: Common password rated Strong
+SEC-006,Security,ตรวจสอบ email case sensitivity ใน login,FAIL,"USER@TEST.COM ไม่สามารถ login ได้ - เพราะ comparison เป็น case-sensitive",BUG-006,QA-01,2026-02-28,BUG-006: Email case-sensitive
+SEC-007,Security,ใช้ CAPTCHA answer เดิมซ้ำ,FAIL,"CAPTCHA answer ไม่เปลี่ยนหลังตอบผิด สามารถใช้ answer เดิมซ้ำได้",BUG-007,QA-01,2026-02-28,BUG-007: CAPTCHA replay possible
+SEC-008,Security,ตรวจสอบ session หลัง logout,PASS,"Session ถูกลบออกจาก localStorage เมื่อ logout - manual restore ไม่สำเร็จถ้า localStorage clear",,QA-01,2026-02-28,Note: ควรใช้ httpOnly cookie ใน production
+SEC-009,Security,ตรวจสอบ rate limiting สำหรับ registration,FAIL,ไม่มี rate limiting - สมัครได้ไม่จำกัดครั้ง,BUG-009,QA-01,2026-02-28,BUG-009: No rate limiting on registration
+SEC-010,Security,ตรวจสอบ error message ไม่เปิดเผยข้อมูลมากเกิน,FAIL,"Message ต่างกัน: 'ไม่พบบัญชี' vs 'รหัสผ่านไม่ถูกต้อง'",BUG-001,QA-01,2026-02-28,BUG-001: User enumeration
+SEC-011,Security,กรอกข้อมูลยาวมากใน all fields,PASS,ระบบไม่ crash แต่ไม่มี maxlength ป้องกัน,,QA-01,2026-02-28,ควรเพิ่ม maxlength attribute
+SEC-012,Security,ตรวจสอบ open redirect vulnerability,PASS,ระบบไม่รับ redirect parameter จาก URL,,QA-01,2026-02-28,
+SEC-013,Security,Page Embeddable in iFrame,NOT_TESTED,ต้องการ server เพื่อตรวจ HTTP headers,,QA-01,2026-02-28,
+SEC-014,Security,Session Storage Type,PASS,"Session เก็บใน localStorage - documented ใน test plan",,QA-01,2026-02-28,
+SEC-015,Security,กรอก username เป็นตัวเลขล้วน,PASS,สมัครสำเร็จ - regex ยอมรับ,,QA-01,2026-02-28,

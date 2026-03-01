@@ -1,0 +1,77 @@
+Section,Category,Item,Details
+Project Overview,Project Name,SecureApp,ระบบสมัครสมาชิกและจัดการบัญชีผู้ใช้ที่มีการรักษาความปลอดภัยระดับสูง
+Project Overview,Version,1.0.0,Initial Release - Demo for QA Practice
+Project Overview,Prepared By,QA Team,Outsource QA Engineer
+Project Overview,Prepared Date,2026-02-28,
+Project Overview,Last Updated,2026-02-28,
+Project Overview,Status,Active,
+
+Objectives,Primary Objective,Functional Verification,ตรวจสอบว่าระบบสมัครสมาชิก / เข้าสู่ระบบ / ดูข้อมูลส่วนตัว ทำงานถูกต้องตาม requirement
+Objectives,Secondary Objective,Security Verification,ตรวจสอบช่องโหว่ด้านความปลอดภัย เช่น XSS / SQL Injection / Enumeration / Session
+Objectives,Secondary Objective,Negative Testing,ตรวจสอบว่าระบบจัดการ input ไม่ถูกต้อง และ edge case ได้อย่างเหมาะสม
+Objectives,Secondary Objective,UX Verification,ตรวจสอบ error message ถูกต้อง ชัดเจน และ navigation ทำงานได้
+
+Scope,In Scope,Registration Module,ฟอร์มสมัครสมาชิก - การ validate ทุก field และ CAPTCHA
+Scope,In Scope,Login Module,ฟอร์มเข้าสู่ระบบ - authentication / lockout / remember me
+Scope,In Scope,Home Page Module,หน้าแรกหลัง login - การแสดงผลและ navigation
+Scope,In Scope,Profile Module,หน้าข้อมูลส่วนตัว - แสดงข้อมูล / เปลี่ยนรหัสผ่าน
+Scope,In Scope,Security Testing,XSS / Injection / Enumeration / Session Management / CAPTCHA bypass
+Scope,Out of Scope,Email Verification,ระบบยืนยันอีเมลจริง (demo ใช้ localStorage)
+Scope,Out of Scope,2FA / OTP,ระบบ Two-Factor Authentication
+Scope,Out of Scope,Performance Testing,Load test / Stress test
+Scope,Out of Scope,API Testing,Backend API (demo เป็น frontend only)
+Scope,Out of Scope,Mobile App,Native mobile app
+
+Test Strategy,Approach,Risk-Based Testing,เน้นทดสอบ security และ authentication flow ก่อนเพราะมีความเสี่ยงสูง
+Test Strategy,Technique,Equivalence Partitioning,แบ่ง input เป็น valid / invalid classes
+Test Strategy,Technique,Boundary Value Analysis,ทดสอบ boundary ของ username length / password length
+Test Strategy,Technique,Decision Table,ทดสอบ combination ของ input fields
+Test Strategy,Technique,Exploratory Testing,ค้นหา bug ที่ไม่ได้คาดคิด
+Test Strategy,Automation,Playwright,ใช้ Playwright สำหรับ automated regression test
+Test Strategy,Execution Order,1. Registration > 2. Login > 3. Home > 4. Profile > 5. Security,
+
+Entry Criteria,System,Demo site accessible via browser,ต้องสามารถเปิด index.html / register.html ได้
+Entry Criteria,Test Data,Test accounts prepared,เตรียม test data สำหรับ positive และ negative scenarios
+Entry Criteria,Environment,Browser,Chrome (latest) / Firefox (latest) / Safari (latest)
+Entry Criteria,Tools,Playwright installed,npm install + npx playwright install
+
+Exit Criteria,Pass Rate,Minimum 90% of test cases pass,ผ่านอย่างน้อย 90% ของ test case ทั้งหมด
+Exit Criteria,Critical Bugs,0 Critical / Blocker bugs open,ไม่มี critical bug ที่ยังเปิดอยู่
+Exit Criteria,Security,All P1 security issues resolved,ปิด security issue ที่ severity สูงทั้งหมด
+Exit Criteria,Coverage,All modules covered,ครอบคลุมทุก module ที่อยู่ใน scope
+
+Test Environment,Browser,Google Chrome,Version 120+
+Test Environment,Browser,Mozilla Firefox,Version 120+
+Test Environment,Browser,Apple Safari,Version 17+
+Test Environment,OS,macOS / Windows 10+ / Ubuntu,
+Test Environment,Storage,localStorage,ใช้ browser localStorage แทน database (demo)
+Test Environment,Playwright,Node.js 18+,npm install @playwright/test
+
+Risk & Mitigation,Risk,localStorage cleared between tests,Mitigation: beforeEach hook clear localStorage + seed test data
+Risk & Mitigation,Risk,CAPTCHA is random - may block automated tests,Mitigation: inject known captcha answer via page.evaluate()
+Risk & Mitigation,Risk,Browser differences in form validation,Mitigation: test on all 3 browsers in Playwright config
+Risk & Mitigation,Risk,Race condition in lockout timer test,Mitigation: mock Date or use fake timers
+
+Test Types,Functional,Positive Testing,ทดสอบ happy path ที่ข้อมูลถูกต้อง
+Test Types,Functional,Negative Testing,ทดสอบ invalid input / error handling
+Test Types,Functional,Boundary Testing,ทดสอบขอบเขต min/max ของ field
+Test Types,Security,Injection Testing,XSS / SQL Injection / HTML Injection
+Test Types,Security,Authentication Testing,Brute force / Lockout / Enumeration / Session
+Test Types,Security,CAPTCHA Testing,Bypass / Replay / DOM inspection
+Test Types,Usability,Navigation Testing,Link / redirect / back button / direct URL access
+Test Types,Usability,UI Feedback,Error message / success message / validation feedback
+
+Defect Management,Severity P1,Critical,ระบบ crash / data loss / security breach / bypass authentication
+Defect Management,Severity P2,High,Feature ไม่ทำงาน / data ผิด / security vulnerability
+Defect Management,Severity P3,Medium,Feature ทำงานได้บางส่วน / error message ไม่ถูก / UX issue
+Defect Management,Severity P4,Low,Cosmetic issue / typo / minor UX
+Defect Management,Priority,P1,ต้องแก้ใน sprint นี้ก่อน release
+Defect Management,Priority,P2,แก้ใน sprint นี้ถ้าเป็นไปได้
+Defect Management,Priority,P3,แก้ใน sprint หน้า
+Defect Management,Priority,P4,Backlog
+
+Test Deliverables,Document,Test Plan,test-plan.csv - ไฟล์นี้
+Test Deliverables,Document,Test Cases,test-cases.csv - รายการ test case ทั้งหมด
+Test Deliverables,Document,Test Results,test-results.csv - ผลการทดสอบ
+Test Deliverables,Document,Bug Report,bug-report.csv - รายงาน bug ทั้งหมด
+Test Deliverables,Script,Playwright Tests,tests/ directory - automated test scripts
